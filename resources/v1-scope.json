@@ -1,0 +1,27 @@
+{
+    "defined_at": "2026-08-11",
+    "goal": "Stabilize the useful public Clinicorp REST surface for internal application integrations without turning internal Clinicorp UI routes or low-value public domains into v1 blockers.",
+    "v1_domains": [
+        "analytics",
+        "appointment",
+        "business",
+        "estimate",
+        "file",
+        "financial",
+        "group",
+        "operational",
+        "patient",
+        "procedure",
+        "product",
+        "professional",
+        "user"
+    ],
+    "deferred_domains": [
+        "crm",
+        "migration",
+        "payment",
+        "sales"
+    ],
+    "deferred_policy": "Existing SDK methods remain available for compatibility, but these domains do not block v1.0 stabilization and receive no expansion unless a real consumer requires them.",
+    "excluded_surface": "Internal Clinicorp application/UI routes are not public SDK scope unless they are independently confirmed in the official public API documentation."
+}

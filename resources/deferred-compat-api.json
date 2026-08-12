@@ -1,0 +1,37 @@
+{
+    "schema_version": 1,
+    "purpose": "Backward-compatibility guard for the public CRM, migration, payment and sales compatibility surface. Additional methods are allowed; listed methods/constructors must keep parameter names/order and required-parameter count unless an intentional breaking change is reviewed.",
+    "methods": {
+        "Kelver\\Clinicorp\\Resources\\CrmResource": {
+            "addLead": {"parameters": ["data"], "required": 1},
+            "activeCampaigns": {"parameters": [], "required": 0}
+        },
+        "Kelver\\Clinicorp\\Resources\\MigrationsResource": {
+            "createFromConnection": {"parameters": ["data"], "required": 1},
+            "createFromFile": {"parameters": ["data"], "required": 1},
+            "uploadUrl": {"parameters": ["fileName"], "required": 1},
+            "getUploadUrl": {"parameters": ["fileName"], "required": 1}
+        },
+        "Kelver\\Clinicorp\\Resources\\PaymentsResource": {
+            "list": {"parameters": ["range", "dateType", "amountWithDiscounts", "includeTotalAmount"], "required": 1},
+            "listWithQuery": {"parameters": ["query"], "required": 1},
+            "healthInsuranceClaims": {"parameters": ["range", "type"], "required": 1},
+            "healthInsuranceClaimsWithQuery": {"parameters": ["query"], "required": 1}
+        },
+        "Kelver\\Clinicorp\\Resources\\SalesResource": {
+            "estimatesAndConversion": {"parameters": ["range", "businessId", "groupBy"], "required": 2},
+            "estimatesAndConversionWithQuery": {"parameters": ["query"], "required": 1},
+            "revenueBySpecialty": {"parameters": ["range", "businessId", "patientId"], "required": 1},
+            "revenueBySpecialtyWithQuery": {"parameters": ["query"], "required": 1}
+        }
+    },
+    "constructors": {
+        "Kelver\\Clinicorp\\DTO\\CRM\\CreateLeadData": {"parameters": ["name", "email", "phone", "boardName", "notes", "campaignId"], "required": 1},
+        "Kelver\\Clinicorp\\DTO\\Migration\\CreateConnectionMigrationData": {"parameters": ["databaseType", "migrationType", "host", "database", "user", "password"], "required": 5},
+        "Kelver\\Clinicorp\\DTO\\Migration\\CreateFileMigrationData": {"parameters": ["fileName", "databaseType", "migrationType"], "required": 1},
+        "Kelver\\Clinicorp\\DTO\\Payment\\PaymentListQuery": {"parameters": ["range", "dateType", "amountWithDiscounts", "includeTotalAmount"], "required": 1},
+        "Kelver\\Clinicorp\\DTO\\Payment\\HealthInsuranceClaimsQuery": {"parameters": ["range", "type"], "required": 1},
+        "Kelver\\Clinicorp\\DTO\\Sales\\EstimatesAndConversionQuery": {"parameters": ["range", "businessId", "groupBy"], "required": 2},
+        "Kelver\\Clinicorp\\DTO\\Sales\\RevenueBySpecialtyQuery": {"parameters": ["range", "businessId", "patientId"], "required": 1}
+    }
+}
