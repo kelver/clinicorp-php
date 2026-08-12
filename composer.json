@@ -1,0 +1,80 @@
+{
+    "name": "kelver/clinicorp-php",
+    "description": "Unofficial, typed PHP SDK for the Clinicorp REST API.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["clinicorp", "php", "sdk", "api", "dental"],
+    "require": {
+        "php": "^8.2",
+        "ext-json": "*"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "Kelver\\Clinicorp\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Kelver\\Clinicorp\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "lint": "@php tools/lint.php",
+        "static": "phpstan analyse --no-progress --memory-limit=512M",
+        "test": [
+            "@php tests/run.php",
+            "@php tests/core-types.php",
+            "@php tests/validation.php",
+            "@php tests/redactor.php",
+            "@php tests/http-request.php",
+            "@php tests/http-response.php",
+            "@php tests/dto-serialization.php",
+            "@php tests/deferred-resources.php",
+            "@php tests/openapi-probe.php",
+            "@php tests/laravel-bridge.php"
+        ],
+        "check": [
+            "@lint",
+            "@static",
+            "@test",
+            "@autoload",
+            "@public-api",
+            "@type-api",
+            "@v1-scope",
+            "@coverage",
+            "@docs",
+            "@sensitive-parameters"
+        ],
+        "coverage": "@php tools/check-coverage.php",
+        "docs": "@php tools/check-docs.php",
+        "autoload": "@php tools/check-autoload.php",
+        "v1-scope": "@php tools/check-v1-scope.php",
+        "public-api": "@php tools/check-public-api.php",
+        "sensitive-parameters": "@php tools/check-sensitive-parameters.php",
+        "official-openapi": "@php tools/probe-official-openapi.php --json",
+        "type-api": "@php tools/check-type-api.php",
+        "type-api-refresh": "@php tools/check-type-api.php --write"
+    },
+    "support": {
+        "issues": "https://github.com/kelver/clinicorp-php/issues",
+        "source": "https://github.com/kelver/clinicorp-php"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "suggest": {
+        "illuminate/support": "Required only for the optional Laravel ServiceProvider and Facade bridge."
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Kelver\\Clinicorp\\Laravel\\ClinicorpServiceProvider"
+            ],
+            "aliases": {
+                "Clinicorp": "Kelver\\Clinicorp\\Laravel\\Clinicorp"
+            }
+        }
+    }
+}

@@ -1,0 +1,7 @@
+/vendor/
+/.phpunit.cache/
+/.idea/
+.env
+.env.*
+!.env.example
+composer.lock
