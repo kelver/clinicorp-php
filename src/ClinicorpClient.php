@@ -17,6 +17,7 @@ use Kelver\Clinicorp\Resources\CrmResource;
 use Kelver\Clinicorp\Resources\EstimatesResource;
 use Kelver\Clinicorp\Resources\FilesResource;
 use Kelver\Clinicorp\Resources\FinancialResource;
+use Kelver\Clinicorp\Resources\FranchiseResource;
 use Kelver\Clinicorp\Resources\MigrationsResource;
 use Kelver\Clinicorp\Resources\OperationalResource;
 use Kelver\Clinicorp\Resources\PaymentsResource;
@@ -29,7 +30,6 @@ use Kelver\Clinicorp\Resources\PatientsResource;
 use Kelver\Clinicorp\Resources\ProceduresResource;
 use Kelver\Clinicorp\Resources\ProfessionalsResource;
 use Kelver\Clinicorp\Resources\UsersResource;
-use Kelver\Clinicorp\Support\Payload;
 use Kelver\Clinicorp\Support\Redactor;
 
 final class ClinicorpClient
@@ -81,22 +81,24 @@ final class ClinicorpClient
         return new FinancialResource($this);
     }
 
-    /** @experimental Not part of the stable v1 surface. */
     public function payments(): PaymentsResource
     {
         return new PaymentsResource($this);
     }
 
-    /** @experimental Not part of the stable v1 surface. */
     public function sales(): SalesResource
     {
         return new SalesResource($this);
     }
 
-    /** @experimental Not part of the stable v1 surface. */
     public function crm(): CrmResource
     {
         return new CrmResource($this);
+    }
+
+    public function franchise(): FranchiseResource
+    {
+        return new FranchiseResource($this);
     }
 
     public function operational(): OperationalResource
@@ -114,7 +116,6 @@ final class ClinicorpClient
         return new FilesResource($this);
     }
 
-    /** @experimental Not part of the stable v1 surface. */
     public function migrations(): MigrationsResource
     {
         return new MigrationsResource($this);
@@ -156,8 +157,7 @@ final class ClinicorpClient
     }
 
     /**
-     * Low-level escape hatch for endpoints not yet wrapped by a typed resource.
-     * Prefer resource methods whenever coverage exists.
+     * Low-level escape hatch. Prefer the resource methods.
      *
      * @param array<string, scalar> $query
      * @param array<string, mixed>|list<mixed>|null $json
@@ -207,7 +207,7 @@ final class ClinicorpClient
         );
         $retryAfter = $response->header('retry-after');
         $retryAfterSeconds = $retryAfter !== null && ctype_digit(trim($retryAfter)) ? (int) trim($retryAfter) : null;
-        $rawError = is_array($payload) ? Payload::first($payload, 'Error', 'error') : null;
+        $rawError = is_array($payload) ? ($payload['Error'] ?? $payload['error'] ?? null) : null;
         $clinicorpError = self::safeExternalError($rawError);
 
         $message = $jsonFailure !== null

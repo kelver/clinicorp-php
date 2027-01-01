@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Kelver\Clinicorp\Resources;
 
 use Kelver\Clinicorp\ClinicorpClient;
-use Kelver\Clinicorp\Support\Identifier;
 
 abstract class AbstractResource
 {
@@ -16,8 +15,8 @@ abstract class AbstractResource
         return $this->client->credentials()->requireSubscriberId();
     }
 
-    protected static function assertIdentifier(int|string $value, string $field): void
+    protected function optionalSubscriberId(): ?string
     {
-        Identifier::required($value, $field);
+        return $this->client->credentials()->subscriberId;
     }
 }

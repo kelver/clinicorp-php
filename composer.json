@@ -1,9 +1,15 @@
 {
     "name": "kelver/clinicorp-php",
-    "description": "Unofficial, typed PHP SDK for the Clinicorp REST API.",
+    "description": "Unofficial PHP SDK for the official Clinicorp REST API, generated from its OpenAPI contract.",
     "type": "library",
     "license": "MIT",
-    "keywords": ["clinicorp", "php", "sdk", "api", "dental"],
+    "keywords": [
+        "clinicorp",
+        "php",
+        "sdk",
+        "api",
+        "dental"
+    ],
     "require": {
         "php": "^8.2",
         "ext-json": "*"
@@ -24,39 +30,30 @@
     "scripts": {
         "lint": "@php tools/lint.php",
         "static": "phpstan analyse --no-progress --memory-limit=512M",
+        "generate": "@php tools/generate-sdk.php",
+        "generated": "@php tools/generate-sdk.php --check",
         "test": [
-            "@php tests/run.php",
-            "@php tests/core-types.php",
+            "@php tests/contract.php",
+            "@php tests/behavior.php",
             "@php tests/validation.php",
             "@php tests/redactor.php",
             "@php tests/http-request.php",
             "@php tests/http-response.php",
-            "@php tests/dto-serialization.php",
-            "@php tests/deferred-resources.php",
-            "@php tests/openapi-probe.php",
+            "@php tests/native-transport.php",
             "@php tests/laravel-bridge.php"
         ],
+        "autoload": "@php tools/check-autoload.php",
+        "docs": "@php tools/check-docs.php",
         "check": [
             "@lint",
             "@static",
+            "@generated",
             "@test",
             "@autoload",
-            "@public-api",
-            "@type-api",
-            "@v1-scope",
-            "@coverage",
-            "@docs",
-            "@sensitive-parameters"
+            "@docs"
         ],
-        "coverage": "@php tools/check-coverage.php",
-        "docs": "@php tools/check-docs.php",
-        "autoload": "@php tools/check-autoload.php",
-        "v1-scope": "@php tools/check-v1-scope.php",
-        "public-api": "@php tools/check-public-api.php",
-        "sensitive-parameters": "@php tools/check-sensitive-parameters.php",
-        "official-openapi": "@php tools/probe-official-openapi.php --json",
-        "type-api": "@php tools/check-type-api.php",
-        "type-api-refresh": "@php tools/check-type-api.php --write"
+        "official-sync": "@php tools/sync-official-contract.php",
+        "official-check": "@php tools/sync-official-contract.php --check"
     },
     "support": {
         "issues": "https://github.com/kelver/clinicorp-php/issues",

@@ -3,9 +3,6 @@
 declare(strict_types=1);
 
 use Kelver\Clinicorp\ClinicorpClient;
-use Kelver\Clinicorp\DTO\Appointment\AvailableTimesQuery;
-use Kelver\Clinicorp\DTO\Appointment\CreateAppointmentData;
-use Kelver\Clinicorp\DTO\Appointment\ListAppointmentsQuery;
 use Kelver\Clinicorp\Support\SchemaInspector;
 
 $autoloadCandidates = [
@@ -75,11 +72,11 @@ if (! $subscriberId) {
     fwrite(STDOUT, 'Credential check succeeded; professional records returned: '.count($professionals)."\n\n");
 
     $franchiseUnits = $client->groups()->subscribers();
-    $describe('Franchise/group units', $franchiseUnits, $schema);
+    $describe('Franchise/group units', array_map(static fn ($unit): array => $unit->raw, $franchiseUnits), $schema);
 
     fwrite(STDOUT, "\n");
     $groupClinics = $client->groups()->subscribersWithClinics();
-    $describe('Group clinic info', $groupClinics, $schema);
+    $describe('Group clinic info', array_map(static fn ($clinic): array => $clinic->raw, $groupClinics), $schema);
 
     fwrite(STDOUT, "\nThese group endpoints are not a universal Subscriber ID discovery mechanism.\n");
     fwrite(STDOUT, "For a normal/non-franchise account, an empty franchise-unit list can be valid.\n");
@@ -110,13 +107,8 @@ if ($looksLikePlaceholder($clinicId) || $looksLikePlaceholder($professionalId)) 
 }
 
 fwrite(STDOUT, "\nReading free slots for {$date}...\n");
-$slots = $client->appointments()->availableTimes(new AvailableTimesQuery(
-    professionalId: $professionalId,
-    clinicId: $clinicId,
-    from: $date,
-    to: $date,
-));
-$describe('Availability', $slots, $schema);
+$slots = $client->businesses()->availableTimes($professionalId, $clinicId, $date, $date);
+$describe('Availability', array_map(static fn ($slot): array => $slot->raw, $slots), $schema);
 
 if ($env('CLINICORP_SMOKE_CREATE', '0') !== '1') {
     fwrite(STDOUT, "\nNo write performed. Set CLINICORP_SMOKE_CREATE=1 plus FROM/TO after choosing a real free slot.\n");
@@ -132,7 +124,7 @@ if (! $fromTime || ! $toTime) {
 
 $patientName = $env('CLINICORP_SMOKE_PATIENT', 'Clinicorp SDK Synthetic '.date('Ymd-His'));
 fwrite(STDOUT, "\nWRITE ENABLED: creating one synthetic appointment at {$date} {$fromTime}-{$toTime}.\n");
-$created = $client->appointments()->create(new CreateAppointmentData(
+$created = $client->appointments()->create(
     patientName: $patientName,
     date: $date,
     fromTime: $fromTime,
@@ -141,18 +133,14 @@ $created = $client->appointments()->create(new CreateAppointmentData(
     dentistId: $professionalId,
     mobilePhone: $env('CLINICORP_SMOKE_PHONE'),
     email: $env('CLINICORP_SMOKE_EMAIL'),
-));
-fwrite(STDOUT, 'Create returned appointment id: '.($created->id === null ? '(not exposed)' : (string) $created->id)."\n");
+);
+$createdId = $created[0]->id ?? null;
+fwrite(STDOUT, 'Create returned appointment id: '.($createdId === null ? '(not exposed)' : (string) $createdId)."\n");
 
 fwrite(STDOUT, "Reading target day to verify round-trip...\n");
-$appointments = $client->appointments()->list(new ListAppointmentsQuery(
-    from: $date,
-    to: $date,
-    businessId: $clinicId,
-    includeCanceled: true,
-));
+$appointments = $client->appointments()->list(from: $date, to: $date, businessId: $clinicId, includeCanceled: true);
 $matches = array_values(array_filter(
-    $appointments->items,
+    $appointments,
     static fn ($appointment): bool => $appointment->patientName === $patientName,
 ));
 if ($matches === []) {
@@ -160,7 +148,7 @@ if ($matches === []) {
     exit(1);
 }
 
-$appointmentId = $created->id ?? $matches[0]->id;
+$appointmentId = $createdId ?? $matches[0]->id;
 fwrite(STDOUT, "Round-trip verified.\n");
 if ($env('CLINICORP_SMOKE_KEEP', '0') === '1') {
     fwrite(STDOUT, "CLINICORP_SMOKE_KEEP=1: synthetic appointment intentionally retained.\n");
@@ -175,13 +163,9 @@ fwrite(STDOUT, "Canceling synthetic appointment for cleanup...\n");
 $client->appointments()->cancel($appointmentId);
 
 fwrite(STDOUT, "Re-reading active appointments to verify cleanup...\n");
-$activeAfterCancel = $client->appointments()->list(new ListAppointmentsQuery(
-    from: $date,
-    to: $date,
-    businessId: $clinicId,
-));
+$activeAfterCancel = $client->appointments()->list(from: $date, to: $date, businessId: $clinicId);
 $stillActive = array_values(array_filter(
-    $activeAfterCancel->items,
+    $activeAfterCancel,
     static fn ($appointment): bool => $appointment->id === $appointmentId || $appointment->patientName === $patientName,
 ));
 if ($stillActive !== []) {

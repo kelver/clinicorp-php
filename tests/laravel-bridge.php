@@ -151,7 +151,6 @@ $published = $provider->published['clinicorp-config'] ?? [];
 $assert(in_array('/synthetic-config/clinicorp.php', array_values($published), true), 'Laravel provider should publish clinicorp.php config.');
 
 $method = new ReflectionMethod(Clinicorp::class, 'getFacadeAccessor');
-$method->setAccessible(true);
 $assert($method->invoke(null) === 'clinicorp', 'Laravel facade should resolve the clinicorp binding.');
 
 $composer = json_decode(file_get_contents(dirname(__DIR__).'/composer.json'), true, 512, JSON_THROW_ON_ERROR);
