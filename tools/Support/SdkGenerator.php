@@ -195,7 +195,8 @@ final class SdkGenerator
                 $helper = $shape === 'map' ? 'map' : 'list';
                 $generic = $shape === 'map' ? "array<string,{$class}>" : "list<{$class}>";
                 $doc = "    /** @return {$generic} */\n";
-                $statement = "return Hydrate::{$helper}({$request}, {$class}::class, {$write});";
+                $source = isset($options['envelope']) ? "Hydrate::unwrap({$request}, '{$options['envelope']}')" : $request;
+                $statement = "return Hydrate::{$helper}({$source}, {$class}::class, {$write});";
             }
         }
 

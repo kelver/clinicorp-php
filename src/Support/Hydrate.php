@@ -30,6 +30,30 @@ final class Hydrate
     }
 
     /**
+     * Remove the wrapper some reads put around their list, which the official
+     * contract does not describe. `*` stands for keys that vary by account.
+     * Anything else is returned unchanged, to be judged by the shape checks.
+     */
+    public static function unwrap(mixed $payload, string $key): mixed
+    {
+        if (! is_array($payload) || array_is_list($payload)) {
+            return $payload;
+        }
+
+        $lists = $key === '*' ? $payload : array_intersect_key($payload, [$key => true]);
+        if ($lists === [] || count($lists) !== count($payload)) {
+            return $payload;
+        }
+        foreach ($lists as $list) {
+            if (! is_array($list) || ! array_is_list($list)) {
+                return $payload;
+            }
+        }
+
+        return array_merge(...array_values($lists));
+    }
+
+    /**
      * @template T of ApiResponse
      * @param class-string<T> $class
      * @return array<string,T>

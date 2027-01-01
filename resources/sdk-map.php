@@ -14,9 +14,9 @@ return [
 
         'GET /appointment/list' => ['appointments', 'list', 'AgendaItem'],
         'GET /appointment/get_appointment' => ['appointments', 'get', 'OnlineAppointment'],
-        'GET /appointment/list_info' => ['appointments', 'info', 'AppointmentInfo'],
+        'GET /appointment/list_info' => ['appointments', 'info', 'AppointmentInfo', ['list' => true]],
         'GET /appointment/list_categories' => ['appointments', 'categories', 'AppointmentCategory'],
-        'GET /appointment/status_list' => ['appointments', 'statuses', 'AppointmentStatus'],
+        'GET /appointment/status_list' => ['appointments', 'statuses', 'AppointmentStatus', ['envelope' => 'list']],
         'GET /appointment/schedule_occupation' => ['appointments', 'occupation', 'ScheduleOccupation'],
         'POST /appointment/create_appointment_by_api' => ['appointments', 'create', 'CreatedAppointment', ['write' => true]],
         'POST /appointment/confirm_appointment' => ['appointments', 'confirm', 'ConfirmedAppointment', ['write' => true]],
@@ -39,9 +39,9 @@ return [
         'POST /file/upload' => ['files', 'upload', 'FileUploadResult', ['write' => true, 'items' => 'FileUpload']],
 
         'GET /financial/average_installments' => ['financial', 'averageInstallments', 'AverageInstallments'],
-        'GET /financial/list_cash_flow' => ['financial', 'cashFlow', 'CashFlow'],
+        'GET /financial/list_cash_flow' => ['financial', 'cashFlow', 'CashFlow', ['list' => true]],
         'GET /financial/list_invoices' => ['financial', 'invoices', 'Invoice'],
-        'GET /financial/list_payments' => ['financial', 'payments', 'PaymentTotals'],
+        'GET /financial/list_payments' => ['financial', 'payments', 'PaymentTotals', ['list' => true]],
         'GET /financial/list_receipt' => ['financial', 'receipts', 'Receipt'],
         'GET /financial/list_summary' => ['financial', 'summary', 'FinancialSummary'],
 
@@ -57,7 +57,7 @@ return [
         'POST /migration/file' => ['migrations', 'createFromFile', 'MigrationStatus', ['write' => true, 'items' => 'FileMigration', 'flatten' => 'DataAccess']],
         'POST /migration/file/upload' => ['migrations', 'requestUploadUrls', 'MigrationUploadUrl', ['write' => true, 'items' => 'MigrationUpload', 'flatten' => 'DataAccess']],
 
-        'GET /operational/list_misses_goals' => ['operational', 'missGoals', 'MissGoal'],
+        'GET /operational/list_misses_goals' => ['operational', 'missGoals', 'MissGoal', ['list' => true]],
         'GET /operational/list_sales_goals' => ['operational', 'salesGoals', 'SalesGoal'],
 
         // One upstream operation, two response shapes: by id (object) and by filters (list).
@@ -72,9 +72,9 @@ return [
         'GET /patient/list_estimates' => ['patients', 'estimateTotals', 'PatientEstimateTotals'],
 
         'GET /payment/list' => ['payments', 'list', 'Payment'],
-        'GET /payment/list_reconcile_claim' => ['payments', 'healthInsuranceClaims', 'HealthInsuranceClaim'],
+        'GET /payment/list_reconcile_claim' => ['payments', 'healthInsuranceClaims', 'HealthInsuranceClaim', ['envelope' => 'listClaim']],
 
-        'GET /procedures/list' => ['procedures', 'list', 'Procedure'],
+        'GET /procedures/list' => ['procedures', 'list', 'Procedure', ['envelope' => '*']],
         'GET /procedures/list_specialties' => ['procedures', 'specialties', 'Specialty'],
 
         'POST /products/orders' => ['products', 'createOrder', 'ProductOrderResult', ['write' => true]],
@@ -85,7 +85,7 @@ return [
         'GET /sales/expertise_revenue' => ['sales', 'revenueBySpecialty', 'SpecialtyRevenue'],
         'GET /sales/sales_oportunities' => ['sales', 'opportunities', 'SalesOpportunity'],
 
-        'GET /security/list_users' => ['users', 'list', 'User'],
+        'GET /security/list_users' => ['users', 'list', 'User', ['envelope' => 'list']],
     ],
 
     // Wire name => PHP name, for inputs and responses. Anything else is camelCased.
@@ -164,11 +164,18 @@ return [
     // Constraints from the official descriptions, shown in the docblocks and the reference.
     'notes' => [
         'GET /group/list_subscribers' => 'Empty for accounts that are not franchises.',
+        'GET /appointment/status_list' => 'Also accepts the list wrapped in `list`, as real accounts answer.',
+        'GET /security/list_users' => 'Also accepts the list wrapped in `list`, as real accounts answer.',
+        'GET /payment/list_reconcile_claim' => 'Also accepts the list wrapped in `listClaim`, as real accounts answer.',
+        'GET /procedures/list' => 'Also accepts lists wrapped in account-specific keys, as real accounts answer.',
+        'GET /appointment/list_info' => 'Documented as one object; real accounts answer one row per month.',
+        'GET /financial/list_cash_flow' => 'Documented as one object; real accounts answer one row per month.',
+        'GET /financial/list_payments' => 'Documented as one object; real accounts answer one row per month.',
         'GET /estimates/list' => 'The period may span at most 31 days. Each status is filtered by its own outcome date.',
         'GET /appointment/change_status' => 'Writes despite being a GET. Pass an array to change several appointments.',
         'GET /appointment/schedule_occupation' => 'Rows are always grouped by month.',
         'GET /appointment/list' => 'Group accounts need a subscriber ID. Only appointments are returned unless includeAssigns is set.',
-        'GET /operational/list_misses_goals' => 'onlyClinicGoals drops unit-wide goals: use it together with businessId, or Goal comes back 0.',
+        'GET /operational/list_misses_goals' => 'Documented as one object; real accounts answer one row per month. onlyClinicGoals drops unit-wide goals: use it together with businessId, or Goal comes back 0.',
         'GET /operational/list_sales_goals' => 'onlyClinicGoals drops unit-wide goals: use it together with businessId.',
         'POST /appointment/create_online_scheduling' => 'alreadyPatient: true requires otherDocumentId (the CPF, or at least its first 3 digits).',
         'POST /franchise/create_goals' => 'Franchise accounts only. name is the goal type, e.g. total_revenue_financial; value is its target.',

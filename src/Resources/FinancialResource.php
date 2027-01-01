@@ -38,13 +38,19 @@ final class FinancialResource extends AbstractResource
         ])), AverageInstallments::class, false);
     }
 
-    /** GET /financial/list_cash_flow */
+    /**
+     * GET /financial/list_cash_flow
+     *
+     * Documented as one object; real accounts answer one row per month.
+     *
+     * @return list<CashFlow>
+     */
     public function cashFlow(
         DateTimeInterface|string $from,
         DateTimeInterface|string $to,
         #[\SensitiveParameter] int|string $businessId,
-    ): CashFlow {
-        return Hydrate::object($this->client->request('GET', '/financial/list_cash_flow', query: Wire::compact([
+    ): array {
+        return Hydrate::list($this->client->request('GET', '/financial/list_cash_flow', query: Wire::compact([
             'subscriber_id' => $this->subscriberId(),
             'from' => Wire::requiredDate($from, 'Y-m-d'),
             'to' => Wire::requiredDate($to, 'Y-m-d'),
@@ -70,13 +76,19 @@ final class FinancialResource extends AbstractResource
         ])), Invoice::class, false);
     }
 
-    /** GET /financial/list_payments */
+    /**
+     * GET /financial/list_payments
+     *
+     * Documented as one object; real accounts answer one row per month.
+     *
+     * @return list<PaymentTotals>
+     */
     public function payments(
         DateTimeInterface|string $from,
         DateTimeInterface|string $to,
         #[\SensitiveParameter] int|string $businessId,
-    ): PaymentTotals {
-        return Hydrate::object($this->client->request('GET', '/financial/list_payments', query: Wire::compact([
+    ): array {
+        return Hydrate::list($this->client->request('GET', '/financial/list_payments', query: Wire::compact([
             'subscriber_id' => $this->subscriberId(),
             'from' => Wire::requiredDate($from, 'Y-m-d'),
             'to' => Wire::requiredDate($to, 'Y-m-d'),

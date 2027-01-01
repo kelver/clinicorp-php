@@ -14,6 +14,12 @@ official-contract.json + resources/sdk-map.php  --composer generate-->  src/{Res
 
 Handwritten code is the client, transport, exceptions, and `Support/` (wire serialization and hydration).
 
+## Where real accounts differ from the contract
+
+The contract is the baseline; observed differences are declared in `sdk-map.php` (`envelope` and `list` options), noted in the API reference, and accepted alongside the documented shape. Add one only with evidence from a real answer, structure only.
+
+`examples/live-check.php` finds them.
+
 ## When Clinicorp changes the API
 
 ```bash

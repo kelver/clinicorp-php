@@ -44,6 +44,8 @@ final class PaymentsResource extends AbstractResource
     /**
      * GET /payment/list_reconcile_claim
      *
+     * Also accepts the list wrapped in `listClaim`, as real accounts answer.
+     *
      * @return list<HealthInsuranceClaim>
      */
     public function healthInsuranceClaims(
@@ -52,12 +54,12 @@ final class PaymentsResource extends AbstractResource
         ClaimStatusFilter $type,
         #[\SensitiveParameter] ?string $claimNumber = null,
     ): array {
-        return Hydrate::list($this->client->request('GET', '/payment/list_reconcile_claim', query: Wire::compact([
+        return Hydrate::list(Hydrate::unwrap($this->client->request('GET', '/payment/list_reconcile_claim', query: Wire::compact([
             'subscriber_id' => $this->subscriberId(),
             'from' => Wire::requiredDate($from, 'Y-m-d'),
             'to' => Wire::requiredDate($to, 'Y-m-d'),
             'type' => $type->value,
             'claimNumber' => $claimNumber,
-        ])), HealthInsuranceClaim::class, false);
+        ])), 'listClaim'), HealthInsuranceClaim::class, false);
     }
 }

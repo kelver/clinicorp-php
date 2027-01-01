@@ -15,12 +15,14 @@ final class UsersResource extends AbstractResource
     /**
      * GET /security/list_users
      *
+     * Also accepts the list wrapped in `list`, as real accounts answer.
+     *
      * @return list<User>
      */
     public function list(): array
     {
-        return Hydrate::list($this->client->request('GET', '/security/list_users', query: Wire::compact([
+        return Hydrate::list(Hydrate::unwrap($this->client->request('GET', '/security/list_users', query: Wire::compact([
             'subscriber_id' => $this->subscriberId(),
-        ])), User::class, false);
+        ])), 'list'), User::class, false);
     }
 }

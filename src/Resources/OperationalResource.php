@@ -17,15 +17,17 @@ final class OperationalResource extends AbstractResource
     /**
      * GET /operational/list_misses_goals
      *
-     * onlyClinicGoals drops unit-wide goals: use it together with businessId, or Goal comes back 0.
+     * Documented as one object; real accounts answer one row per month. onlyClinicGoals drops unit-wide goals: use it together with businessId, or Goal comes back 0.
+     *
+     * @return list<MissGoal>
      */
     public function missGoals(
         DateTimeInterface|string $from,
         DateTimeInterface|string $to,
         #[\SensitiveParameter] int|string|null $businessId = null,
         bool $onlyClinicGoals = false,
-    ): MissGoal {
-        return Hydrate::object($this->client->request('GET', '/operational/list_misses_goals', query: Wire::compact([
+    ): array {
+        return Hydrate::list($this->client->request('GET', '/operational/list_misses_goals', query: Wire::compact([
             'subscriber_id' => $this->subscriberId(),
             'from' => Wire::requiredDate($from, 'Y-m-d'),
             'to' => Wire::requiredDate($to, 'Y-m-d'),

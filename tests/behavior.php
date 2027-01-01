@@ -85,6 +85,29 @@ $assert($c->appointments()->create()[0]->id === 5, 'A single documented record i
 [$c] = $client('sub', $ok('[]'));
 $assert($c->groups()->subscribers() === [], 'A non-franchise account has no units.');
 
+// Shapes real accounts answer where the contract documents something else
+$months = '[{"month":"2026-11","in":1,"Goal":1,"ScheduledTotal":1,"totalDebitAmount":1},{"month":"2026-12","in":2,"Goal":2,"ScheduledTotal":2,"totalDebitAmount":2}]';
+[$c] = $client(
+    'sub',
+    $ok('{"list":[{"id":1},{"id":2}]}'),
+    $ok('{"list":[]}'),
+    $ok('{"listClaim":[{"id":1}]}'),
+    $ok('{"table-a":[{"id":1}],"table-b":[{"id":2}]}'),
+    $ok($months), $ok($months), $ok($months), $ok($months),
+    $ok('{"Errors":["refused"]}'),
+    $ok('{"Message":"refused"}'),
+);
+$assert(count($c->appointments()->statuses()) === 2, 'Statuses wrapped in list.');
+$assert($c->users()->list() === [], 'Empty wrapped list.');
+$assert(count($c->payments()->healthInsuranceClaims('2026-01-01', '2026-01-31', Kelver\Clinicorp\Enums\ClaimStatusFilter::All)) === 1, 'Claims wrapped in listClaim.');
+$assert(count($c->procedures()->list()) === 2, 'Procedures wrapped in account-specific keys.');
+$assert(count($c->appointments()->info('2026-11-01', '2026-12-31')) === 2, 'Agenda indicators per month.');
+$assert($c->operational()->missGoals('2026-11-01', '2026-12-31')[1]->goal === 2.0, 'Miss goals per month.');
+$assert($c->financial()->cashFlow('2026-11-01', '2026-12-31', 1)[0]->in === 1.0, 'Cash flow per month.');
+$assert(count($c->financial()->payments('2026-11-01', '2026-12-31', 1)) === 2, 'Payment totals per month.');
+$throws(UnexpectedResponseException::class, static fn () => $c->procedures()->list(), 'A wrapped refusal is not a list.');
+$throws(UnexpectedResponseException::class, static fn () => $c->users()->list(), 'An unknown wrapper is not a list.');
+
 // Local validation happens before HTTP
 [$c, $t] = $client('sub');
 $throws(ValidationException::class, static fn () => $c->patients()->search(), 'Search needs a filter.');

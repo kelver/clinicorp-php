@@ -16,11 +16,13 @@ final class ProceduresResource extends AbstractResource
     /**
      * GET /procedures/list
      *
+     * Also accepts lists wrapped in account-specific keys, as real accounts answer.
+     *
      * @return list<Procedure>
      */
     public function list(): array
     {
-        return Hydrate::list($this->client->request('GET', '/procedures/list'), Procedure::class, false);
+        return Hydrate::list(Hydrate::unwrap($this->client->request('GET', '/procedures/list'), '*'), Procedure::class, false);
     }
 
     /**

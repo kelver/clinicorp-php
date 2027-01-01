@@ -70,15 +70,21 @@ final class AppointmentsResource extends AbstractResource
         ])), OnlineAppointment::class, false);
     }
 
-    /** GET /appointment/list_info */
+    /**
+     * GET /appointment/list_info
+     *
+     * Documented as one object; real accounts answer one row per month.
+     *
+     * @return list<AppointmentInfo>
+     */
     public function info(
         DateTimeInterface|string $from,
         DateTimeInterface|string $to,
         #[\SensitiveParameter] int|string|null $businessId = null,
         ?string $groupBy = null,
         bool $excludeCanceled = false,
-    ): AppointmentInfo {
-        return Hydrate::object($this->client->request('GET', '/appointment/list_info', query: Wire::compact([
+    ): array {
+        return Hydrate::list($this->client->request('GET', '/appointment/list_info', query: Wire::compact([
             'subscriber_id' => $this->subscriberId(),
             'from' => Wire::requiredDate($from, 'Y-m-d'),
             'to' => Wire::requiredDate($to, 'Y-m-d'),
@@ -101,13 +107,15 @@ final class AppointmentsResource extends AbstractResource
     /**
      * GET /appointment/status_list
      *
+     * Also accepts the list wrapped in `list`, as real accounts answer.
+     *
      * @return list<AppointmentStatus>
      */
     public function statuses(): array
     {
-        return Hydrate::list($this->client->request('GET', '/appointment/status_list', query: Wire::compact([
+        return Hydrate::list(Hydrate::unwrap($this->client->request('GET', '/appointment/status_list', query: Wire::compact([
             'subscriber_id' => $this->subscriberId(),
-        ])), AppointmentStatus::class, false);
+        ])), 'list'), AppointmentStatus::class, false);
     }
 
     /**

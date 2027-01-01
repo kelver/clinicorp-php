@@ -18,6 +18,7 @@
 
 ## Return values
 
+- `appointments()->info()`, `operational()->missGoals()`, `financial()->cashFlow()` and `financial()->payments()` return one row per month (`list<T>`).
 - Collections are plain arrays (`list<T>`); `AppointmentCollection` and `->items` are gone.
 - `appointments()->create()` returns `list<CreatedAppointment>`: read `$created[0]->id`. Refusals raise `UnexpectedResponseException`.
 - `confirm()`, `cancel()`, `changeStatus()` return the affected appointments. There is no `success` flag.

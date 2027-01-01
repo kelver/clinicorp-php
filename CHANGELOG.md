@@ -2,6 +2,19 @@
 
 Notable changes to `kelver/clinicorp-php`. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning.
 
+## [1.0.1] - 2027-01-01
+
+Eight reads failed with `UnexpectedResponseException` on a real account, which answers them differently from the official contract.
+
+### Fixed
+
+- `appointments()->statuses()`, `users()->list()`, `payments()->healthInsuranceClaims()` and `procedures()->list()` accept the wrapped list (`list`, `listClaim`, or account-specific keys).
+- `appointments()->info()`, `operational()->missGoals()`, `financial()->cashFlow()` and `financial()->payments()` read the one-row-per-month answer.
+
+### Changed
+
+- Those last four methods now return `list<T>` instead of a single object. A single documented object arrives as a list of one.
+
 ## [1.0.0] - 2027-01-01
 
 First stable release. The SDK is now generated from Clinicorp's official OpenAPI contract (53 operations). **Breaking** for anyone on the earlier `dev-main`: see [UPGRADE.md](UPGRADE.md).
