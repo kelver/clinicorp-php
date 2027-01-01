@@ -6,14 +6,10 @@ The adapter targets **Laravel 12+** and uses standard package discovery, `Illumi
 
 ## Installation
 
-Until the first stable Packagist release:
-
 ```bash
 composer config repositories.clinicorp vcs https://github.com/kelver/clinicorp-php.git
-composer require kelver/clinicorp-php:dev-main
+composer require kelver/clinicorp-php:^1.0
 ```
-
-For pre-v1 deployment/acceptance, pin the reviewed commit.
 
 ## Discovery
 
@@ -22,7 +18,7 @@ Composer exposes:
 - `Kelver\Clinicorp\Laravel\ClinicorpServiceProvider` as an auto-discovered provider;
 - `Clinicorp` as the optional Facade alias.
 
-The provider binds the same core `ClinicorpClient` singleton and does not add endpoint behavior or Laravel-specific DTOs.
+The provider binds the same core `ClinicorpClient` singleton and does not add endpoint behavior.
 
 ## Configuration
 
@@ -94,7 +90,7 @@ Use IDs returned by Clinicorp. Documentation placeholders are never runtime valu
 
 ## Facade
 
-The optional Facade advertises the stable v1 Resources. Deferred compatibility Resources remain available through `ClinicorpClient` without being promoted as the primary Laravel API.
+The optional `Clinicorp` Facade exposes the same resources as `ClinicorpClient`.
 
 ## Consumer acceptance
 
@@ -117,4 +113,4 @@ If the application runs PHPStan/Larastan, include package-consuming integration 
 
 `tests/laravel-bridge.php` uses synthetic Illuminate stubs to lock provider/config/Facade behavior without making Illuminate a core runtime dependency. A real consuming application remains the best acceptance proof for framework boot/discovery behavior.
 
-See [`integration-guide.md`](integration-guide.md), [`authentication.md`](authentication.md) and [`agent/integration-playbook.md`](agent/integration-playbook.md).
+See [authentication](authentication.md).

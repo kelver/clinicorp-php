@@ -15,11 +15,11 @@ Authorization: Basic base64(API_USERNAME:API_TOKEN)
 
 These are API credentials, not necessarily the human Clinicorp dashboard login/password.
 
-There is no token-exchange or OAuth flow in the SDK because the observed public API contract is direct HTTP Basic authentication.
+There is no token-exchange or OAuth flow in the SDK because the official API contract is direct HTTP Basic authentication.
 
 ## Subscriber ID is account context, not a credential
 
-Many Clinicorp operations additionally require `subscriber_id`. The SDK stores that separately in `Credentials` and injects it only on routes whose current contract includes subscriber context.
+Many Clinicorp operations additionally require `subscriber_id`. The SDK stores that separately in `Credentials` and injects it only on routes whose official contract includes subscriber context.
 
 Do not confuse it with clinic/business ID, patient ID, professional ID, public scheduling `code_link`, or API token.
 
@@ -70,19 +70,12 @@ This returns a new client with the same transport/options and different subscrib
 
 ## Route-specific subscriber behavior
 
-Subscriber context is **not** added to every endpoint automatically. Current examples:
+The SDK sends `subscriber_id` only where the official contract declares it. Where it is required, a missing value raises `ConfigurationException`. On `appointments()->list()` it is optional: single accounts can omit it, group accounts need it to select the unit.
 
-- `businesses()->list()` includes `subscriber_id`;
-- `professionals()->list()` does not;
-- internal `/business/list_available_times` currently does not;
-- direct `/appointment/create_appointment_by_api` currently does not;
-- patient creation includes it in the payload;
-- public scheduling reads use it alongside `code_link`.
-
-Do not "clean up" Resource serializers by globally injecting subscriber context.
+The `franchise()` goal methods take `unitSubscriberId` explicitly, because there `subscriber_id` is the unit receiving the goal.
 
 ## Security
 
 Never log or commit API username/token, Authorization headers, real Subscriber IDs in fixtures/examples, or real patient/contact/document data. The SDK marks high-risk parameters with `#[SensitiveParameter]` and redacts retained API error payloads.
 
-See [`api-coverage.md`](api-coverage.md) and [`upstream-observations.md`](upstream-observations.md).
+See the [API reference](api-reference.md).

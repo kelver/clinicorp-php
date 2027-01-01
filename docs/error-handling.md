@@ -1,72 +1,37 @@
 # Error handling
 
-## Exception hierarchy
+All exceptions extend `Kelver\Clinicorp\Exceptions\ClinicorpException`.
 
-All SDK exceptions derive from `Kelver\Clinicorp\Exceptions\ClinicorpException`.
+| Exception | Meaning |
+|---|---|
+| `ConfigurationException` | Invalid credentials, options or missing Subscriber ID |
+| `ValidationException` | Invalid input, detected before any request |
+| `TransportException` | Network failure or non-JSON body |
+| `ApiException` | Non-2xx response |
+| `AuthenticationException` | HTTP 401/403 |
+| `RateLimitException` | HTTP 429, with `retryAfterSeconds` when sent |
+| `UnexpectedResponseException` | HTTP 2xx whose body is not the documented shape |
 
-Current subtypes:
+## Successful status, undocumented body
 
-- `ConfigurationException` — invalid credentials/options/subscriber context;
-- `ValidationException` — invalid local request/DTO data;
-- `TransportException` — network/stream/JSON transport failures;
-- `ApiException` — non-success Clinicorp HTTP response;
-- `AuthenticationException` — HTTP 401/403;
-- `RateLimitException` — HTTP 429.
-
-## Recommended handling
+Clinicorp can refuse an operation with HTTP 200. Direct appointment creation has been observed answering `PatientNameAlreadyExists`.
 
 ```php
-use Kelver\Clinicorp\Exceptions\ApiException;
-use Kelver\Clinicorp\Exceptions\AuthenticationException;
-use Kelver\Clinicorp\Exceptions\ConfigurationException;
-use Kelver\Clinicorp\Exceptions\RateLimitException;
-use Kelver\Clinicorp\Exceptions\TransportException;
-use Kelver\Clinicorp\Exceptions\ValidationException;
+use Kelver\Clinicorp\Exceptions\UnexpectedResponseException;
 
 try {
-    $appointments = $clinicorp->appointments()->list($query);
-} catch (AuthenticationException $e) {
-    // Credentials rejected.
-} catch (RateLimitException $e) {
-    // Inspect retryAfterSeconds when present.
-} catch (ValidationException|ConfigurationException $e) {
-    // Local input/config problem: do not retry unchanged.
-} catch (TransportException $e) {
-    // Network/transport or invalid JSON.
-} catch (ApiException $e) {
-    // Other Clinicorp HTTP failure.
+    $created = $clinicorp->appointments()->create(/* ... */);
+} catch (UnexpectedResponseException $e) {
+    $e->result;          // 'PatientNameAlreadyExists' when Clinicorp sent a single token
+    $e->writeOperation;  // true: verify before retrying, the change may have been applied
+    $e->payload;         // raw body; may contain personal data, do not log it
 }
 ```
 
-`ApiException` exposes safe metadata: `status`, `clinicorpError`, sanitized `payload`, `requestId` and `retryAfterSeconds` when available.
+After `appointments()->create()` or `createOnlineScheduling()`, treat the booking as done only when `$created[0]->id` is set. An empty list or a record without an id is not a confirmation.
 
-For non-2xx responses with invalid/non-JSON bodies, the SDK preserves the HTTP failure category without echoing the raw body into the exception message.
+## Retries
 
-## HTTP 200 can still be an application-level failure
+The SDK never retries. Do not retry writes without first checking whether they were applied.
 
-Direct appointment creation has been observed returning HTTP 200 with `PatientNameAlreadyExists` and **no appointment ID**.
-
-```php
-$appointment = $clinicorp->appointments()->create($data);
-
-if ($appointment->id === null) {
-    $result = $appointment->raw['Result'] ?? null;
-    // Handle application-level failure or ambiguity.
-}
-```
-
-For direct booking, success requires a real appointment ID and should be followed by list/read verification for critical workflows.
-
-## Retry policy
-
-The SDK does **not** automatically retry writes without proven idempotency, including appointment mutations/creation, patient creation, product orders, migration submissions, file uploads and CRM lead writes.
-
-Consumers may implement bounded retry for safe reads, but should distinguish validation/config failures, auth failures, throttling, transport failures and generic API failures.
-
-## Privacy design
-
-Error/transport handling intentionally avoids retaining or displaying Authorization values, full URLs with query data, raw non-JSON bodies, patient/email/phone/document fields, suspicious dynamic keys and arbitrary upstream free text.
-
-Exceptions are designed for safe operational diagnosis, not forensic dumps.
-
-See [`upstream-observations.md`](upstream-observations.md) for evidence and privacy rules around live inspection.
+`ApiException` exposes `status`, `clinicorpError`, a redacted `payload`, `requestId` and `retryAfterSeconds`.

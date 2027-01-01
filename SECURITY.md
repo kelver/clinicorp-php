@@ -56,4 +56,4 @@ When documenting an upstream response, prefer value-free structural evidence (fi
 
 ## Supported versions
 
-Until the first stable release, security fixes target the current development line. Once stable releases exist, supported-version policy will be recorded here and in the changelog.
+Security fixes target the latest 1.x release.
