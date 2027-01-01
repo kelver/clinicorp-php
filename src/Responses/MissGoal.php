@@ -22,14 +22,14 @@ final readonly class MissGoal implements ApiResponse
 
     public static function fields(): array
     {
-        return ['From', 'To', 'month', 'Goal', 'Misses'];
+        return ['From', 'To', 'month', 'Goal', 'Misses', 'from', 'to'];
     }
 
     public static function fromArray(array $data): static
     {
         return new self(
-            from: Hydrate::string($data['From'] ?? null),
-            to: Hydrate::string($data['To'] ?? null),
+            from: Hydrate::string($data['From'] ?? $data['from'] ?? null),
+            to: Hydrate::string($data['To'] ?? $data['to'] ?? null),
             month: Hydrate::string($data['month'] ?? null),
             goal: Hydrate::float($data['Goal'] ?? null),
             misses: Hydrate::float($data['Misses'] ?? null),

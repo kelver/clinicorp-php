@@ -17,13 +17,15 @@ final readonly class ScheduleOccupation implements ApiResponse
         public ?float $totalBusy,
         public ?string $month,
         public ?string $occupancy,
+        public ?string $from,
+        public ?string $to,
         /** @var array<array-key,mixed> */
         public array $raw,
     ) {}
 
     public static function fields(): array
     {
-        return ['TotalValidScheduleTime', 'TotalAppointmentTime', 'TotalEvent', 'TotalBusy', 'month', 'Ocupaccion'];
+        return ['TotalValidScheduleTime', 'TotalAppointmentTime', 'TotalEvent', 'TotalBusy', 'month', 'Ocupaccion', 'from', 'to'];
     }
 
     public static function fromArray(array $data): static
@@ -35,6 +37,8 @@ final readonly class ScheduleOccupation implements ApiResponse
             totalBusy: Hydrate::float($data['TotalBusy'] ?? null),
             month: Hydrate::string($data['month'] ?? null),
             occupancy: Hydrate::string($data['Ocupaccion'] ?? null),
+            from: Hydrate::string($data['from'] ?? null),
+            to: Hydrate::string($data['to'] ?? null),
             raw: $data,
         );
     }

@@ -108,6 +108,14 @@ $assert(count($c->financial()->payments('2026-11-01', '2026-12-31', 1)) === 2, '
 $throws(UnexpectedResponseException::class, static fn () => $c->procedures()->list(), 'A wrapped refusal is not a list.');
 $throws(UnexpectedResponseException::class, static fn () => $c->users()->list(), 'An unknown wrapper is not a list.');
 
+[$c] = $client('sub', $ok('[{"from":"a","to":"b","Goal":1}]'), $ok('[{"From":"c","To":"d"}]'), $ok('[{"from":"e","to":"f","month":"m"}]'));
+$goal = $c->operational()->missGoals('2026-01-01', '2026-01-31')[0];
+$assert([$goal->from, $goal->to] === ['a', 'b'], 'Lowercase period on goals.');
+$goal = $c->operational()->salesGoals('2026-01-01', '2026-01-31')[0];
+$assert([$goal->from, $goal->to] === ['c', 'd'], 'Documented spelling still works.');
+$row = $c->appointments()->occupation('2026-01-01', '2026-01-31', 1)[0];
+$assert([$row->from, $row->to] === ['e', 'f'], 'Occupancy period seen on real accounts.');
+
 // Local validation happens before HTTP
 [$c, $t] = $client('sub');
 $throws(ValidationException::class, static fn () => $c->patients()->search(), 'Search needs a filter.');

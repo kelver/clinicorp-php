@@ -161,6 +161,17 @@ return [
         'SpecialtyRevenue' => ['field' => 'Expertise', 'property' => 'revenueByExpertise', 'fixed' => ['month']],
     ],
 
+    // Response keys real accounts spell differently: class => documented => observed.
+    'aliases' => [
+        'MissGoal' => ['From' => 'from', 'To' => 'to'],
+        'SalesGoal' => ['From' => 'from', 'To' => 'to'],
+    ],
+
+    // Response keys real accounts send that the contract does not document: class => name => type.
+    'observed' => [
+        'ScheduleOccupation' => ['from' => 'string', 'to' => 'string'],
+    ],
+
     // Constraints from the official descriptions, shown in the docblocks and the reference.
     'notes' => [
         'GET /group/list_subscribers' => 'Empty for accounts that are not franchises.',

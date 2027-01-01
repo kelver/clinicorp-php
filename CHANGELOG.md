@@ -2,6 +2,16 @@
 
 Notable changes to `kelver/clinicorp-php`. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and Semantic Versioning.
 
+## [1.0.2] - 2027-01-01
+
+### Fixed
+
+- `operational()->missGoals()` and `salesGoals()`: `from` and `to` were always null because real accounts send them in lowercase. Both spellings are read.
+
+### Added
+
+- `from` and `to` on schedule occupation rows, which real accounts send although the contract does not list them.
+
 ## [1.0.1] - 2027-01-01
 
 Eight reads failed with `UnexpectedResponseException` on a real account, which answers them differently from the official contract.

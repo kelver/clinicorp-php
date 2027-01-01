@@ -23,15 +23,15 @@ final readonly class SalesGoal implements ApiResponse
 
     public static function fields(): array
     {
-        return ['month', 'From', 'To', 'Goal', 'TotalRevenueAmount', 'Projection'];
+        return ['month', 'From', 'To', 'Goal', 'TotalRevenueAmount', 'Projection', 'from', 'to'];
     }
 
     public static function fromArray(array $data): static
     {
         return new self(
             month: Hydrate::string($data['month'] ?? null),
-            from: Hydrate::string($data['From'] ?? null),
-            to: Hydrate::string($data['To'] ?? null),
+            from: Hydrate::string($data['From'] ?? $data['from'] ?? null),
+            to: Hydrate::string($data['To'] ?? $data['to'] ?? null),
             goal: Hydrate::float($data['Goal'] ?? null),
             totalRevenueAmount: Hydrate::float($data['TotalRevenueAmount'] ?? null),
             projection: Hydrate::float($data['Projection'] ?? null),

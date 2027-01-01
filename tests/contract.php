@@ -75,9 +75,13 @@ $sample = static function (array $schema) use (&$sample, $map): mixed {
 };
 
 /** Every documented value must be reachable through typed properties. */
-$assertHydrated = static function (object $object, array $schema, string $context) use (&$assertHydrated, $check): void {
+$assertHydrated = static function (object $object, array $schema, string $context) use (&$assertHydrated, $check, $map): void {
     $values = get_object_vars($object);
     unset($values['raw']);
+    // Keys seen on real accounts are outside the contract.
+    foreach (array_keys($map['observed'][(new ReflectionClass($object))->getShortName()] ?? []) as $extra) {
+        unset($values[$extra]);
+    }
     $check(count($values) === count($schema['properties']), "{$context}: property count differs from documented fields");
     foreach ($values as $name => $value) {
         $check($value !== null, "{$context}: \${$name} was not hydrated");

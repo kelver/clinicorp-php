@@ -381,9 +381,13 @@ final class SdkGenerator
     {
         $declarations = $assignments = '';
         $uses = ['use Kelver\\Clinicorp\\Support\\Hydrate;'];
+        foreach ($this->map['observed'][$class] ?? [] as $wire => $type) {
+            $properties += [$wire => ['type' => $type]];
+        }
+        $aliases = $this->map['aliases'][$class] ?? [];
         foreach ($properties as $wire => $property) {
             $name = $this->name((string) $wire);
-            $source = "\$data['{$wire}'] ?? null";
+            $source = "\$data['{$wire}'] ?? ".(isset($aliases[$wire]) ? "\$data['{$aliases[$wire]}'] ?? " : '').'null';
             $dynamic = $this->map['dynamic'][$class] ?? null;
             if ($dynamic !== null && $dynamic['field'] === $wire) {
                 $fixed = implode(', ', array_map(static fn (string $f): string => "'{$f}'", $dynamic['fixed']));
@@ -424,7 +428,7 @@ final class SdkGenerator
         }
         $declarations .= "        /** @var array<array-key,mixed> */\n        public array \$raw,\n";
 
-        return self::HEADER."namespace Kelver\\Clinicorp\\Responses;\n\n".implode("\n", $uses)."\n\nfinal readonly class {$class} implements ApiResponse\n{\n    public function __construct(\n{$declarations}    ) {}\n\n    public static function fields(): array\n    {\n        return [".implode(', ', array_map(static fn (int|string $w): string => "'{$w}'", array_keys($properties)))."];\n    }\n\n    public static function fromArray(array \$data): static\n    {\n        return new self(\n{$assignments}            raw: \$data,\n        );\n    }\n}\n";
+        return self::HEADER."namespace Kelver\\Clinicorp\\Responses;\n\n".implode("\n", $uses)."\n\nfinal readonly class {$class} implements ApiResponse\n{\n    public function __construct(\n{$declarations}    ) {}\n\n    public static function fields(): array\n    {\n        return [".implode(', ', array_map(static fn (int|string $w): string => "'{$w}'", [...array_keys($properties), ...array_values($aliases)]))."];\n    }\n\n    public static function fromArray(array \$data): static\n    {\n        return new self(\n{$assignments}            raw: \$data,\n        );\n    }\n}\n";
     }
 
     /** @param array<string,list<array<string,string>>> $reference */
