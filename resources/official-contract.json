@@ -1,0 +1,3299 @@
+{
+    "source": "https://api.clinicorp.com/api-docs/swagger-ui-init.js",
+    "synced_at": "2027-01-01",
+    "operations": {
+        "GET /analytics/list_results": {
+            "params": {
+                "subscriber_id": {
+                    "type": "string",
+                    "required": true
+                },
+                "from": {
+                    "type": "string",
+                    "required": true
+                },
+                "to": {
+                    "type": "string",
+                    "required": true
+                }
+            },
+            "body": null,
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "TotalRevenueAmount": {
+                            "type": "number"
+                        },
+                        "EstimatesTotalAmount": {
+                            "type": "number"
+                        },
+                        "EstimatesTotalQuantity": {
+                            "type": "integer"
+                        },
+                        "EstimatesApprovedAmount": {
+                            "type": "number"
+                        },
+                        "EstimatesApprovedQuantity": {
+                            "type": "integer"
+                        },
+                        "EstimatesOpenAmount": {
+                            "type": "number"
+                        },
+                        "EstimatesOpenQuantity": {
+                            "type": "integer"
+                        },
+                        "EstimatesFollowUpAmount": {
+                            "type": "number"
+                        },
+                        "EstimatesFollowUpQuantity": {
+                            "type": "integer"
+                        },
+                        "EstimatesRejectedAmount": {
+                            "type": "number"
+                        },
+                        "EstimatesRejectedQuantity": {
+                            "type": "integer"
+                        },
+                        "ApprovedTicketAverage": {
+                            "type": "number"
+                        },
+                        "BusinessId": {
+                            "type": "integer"
+                        },
+                        "ConversionRate": {
+                            "type": "integer"
+                        },
+                        "TotalReceivedAmount": {
+                            "type": "number"
+                        },
+                        "TotalExpenses": {
+                            "type": "number"
+                        },
+                        "AppointmentsTotal": {
+                            "type": "integer"
+                        },
+                        "AppoinmentsFinished": {
+                            "type": "integer"
+                        },
+                        "AppointmentsMissed": {
+                            "type": "integer"
+                        },
+                        "AppointmentsNewPatients": {
+                            "type": "integer"
+                        },
+                        "AppointmentsExistingPatients": {
+                            "type": "integer"
+                        },
+                        "WithoutCategory": {
+                            "type": "integer"
+                        },
+                        "UnityName": {
+                            "type": "string"
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "GET /appointment/change_status": {
+            "params": {
+                "id": {
+                    "type": "integer",
+                    "required": true
+                },
+                "status_id": {
+                    "type": "integer",
+                    "required": true
+                }
+            },
+            "body": null,
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "id": {
+                            "type": "integer"
+                        },
+                        "Date": {
+                            "type": "string"
+                        },
+                        "PatientName": {
+                            "type": "string"
+                        },
+                        "StatusId": {
+                            "type": "integer"
+                        },
+                        "StatusDescrition": {
+                            "type": "string"
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "GET /appointment/get_appointment": {
+            "params": {
+                "subscriber_id": {
+                    "type": "string",
+                    "required": true
+                },
+                "code_link": {
+                    "type": "integer",
+                    "required": true
+                },
+                "id": {
+                    "type": "integer",
+                    "required": true
+                }
+            },
+            "body": null,
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "OtherPhones": {
+                            "type": "string"
+                        },
+                        "ShedulingReason": {
+                            "type": "string"
+                        },
+                        "AtomicDate": {
+                            "type": "number"
+                        },
+                        "CreateUserId": {
+                            "type": "number"
+                        },
+                        "Date": {
+                            "type": "string"
+                        },
+                        "Id": {
+                            "type": "number"
+                        },
+                        "Type": {
+                            "type": "string"
+                        },
+                        "MobilePhone": {
+                            "type": "string"
+                        },
+                        "SK_DateFirstTime": {
+                            "type": "number"
+                        },
+                        "Deleted": {
+                            "type": "string"
+                        },
+                        "OtherDocumentId": {
+                            "type": "string"
+                        },
+                        "ToTime": {
+                            "type": "string"
+                        },
+                        "FromTime": {
+                            "type": "string"
+                        },
+                        "Email": {
+                            "type": "string"
+                        },
+                        "Clinic_BusinessId": {
+                            "type": "number"
+                        },
+                        "Dentist_PersonId": {
+                            "type": "number"
+                        },
+                        "NotesPatient": {
+                            "type": "string"
+                        },
+                        "PatientName": {
+                            "type": "string"
+                        },
+                        "IsOnlineScheduling": {
+                            "type": "boolean"
+                        },
+                        "ShedulingAccepted": {
+                            "type": "boolean"
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "GET /appointment/get_avaliable_days": {
+            "params": {
+                "subscriber_id": {
+                    "type": "string",
+                    "required": true
+                },
+                "code_link": {
+                    "type": "integer",
+                    "required": true
+                },
+                "from": {
+                    "type": "string",
+                    "required": false
+                },
+                "to": {
+                    "type": "string",
+                    "required": false
+                },
+                "includeHolidays": {
+                    "type": "string",
+                    "required": false
+                },
+                "showAvailableTimes": {
+                    "type": "string",
+                    "required": false
+                }
+            },
+            "body": null,
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "Date": {
+                            "type": "string"
+                        },
+                        "Week": {
+                            "type": "string"
+                        },
+                        "DayWeek": {
+                            "type": "string"
+                        },
+                        "day": {
+                            "type": "number"
+                        },
+                        "month": {
+                            "type": "number"
+                        },
+                        "year": {
+                            "type": "number"
+                        },
+                        "jsonDate": {
+                            "type": "string"
+                        },
+                        "AvailableTimes": {
+                            "type": "list",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "from": {
+                                        "type": "string"
+                                    },
+                                    "to": {
+                                        "type": "string"
+                                    },
+                                    "isSelectable": {
+                                        "type": "boolean"
+                                    },
+                                    "isAvailable": {
+                                        "type": "boolean"
+                                    },
+                                    "isFirstActivate": {
+                                        "type": "string"
+                                    },
+                                    "isSelected": {
+                                        "type": "boolean"
+                                    },
+                                    "professionalId": {
+                                        "type": "number"
+                                    }
+                                },
+                                "required": []
+                            }
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "GET /appointment/get_avaliable_times_calendar": {
+            "params": {
+                "subscriber_id": {
+                    "type": "string",
+                    "required": true
+                },
+                "date": {
+                    "type": "string",
+                    "required": true
+                },
+                "code_link": {
+                    "type": "integer",
+                    "required": true
+                }
+            },
+            "body": null,
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "From": {
+                            "type": "string"
+                        },
+                        "To": {
+                            "type": "string"
+                        },
+                        "DayWeek": {
+                            "type": "integer"
+                        },
+                        "BusinessId": {
+                            "type": "integer"
+                        },
+                        "ProfessionalId": {
+                            "type": "integer"
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "GET /appointment/list": {
+            "params": {
+                "from": {
+                    "type": "string",
+                    "required": true
+                },
+                "to": {
+                    "type": "string",
+                    "required": true
+                },
+                "subscriber_id": {
+                    "type": "string",
+                    "required": false
+                },
+                "businessId": {
+                    "type": "integer",
+                    "required": false
+                },
+                "patientId": {
+                    "type": "integer",
+                    "required": false
+                },
+                "includeAssigns": {
+                    "type": "string",
+                    "enum": [
+                        "X"
+                    ],
+                    "required": false
+                },
+                "includeCanceled": {
+                    "type": "string",
+                    "enum": [
+                        "X"
+                    ],
+                    "required": false
+                },
+                "includeDeleted": {
+                    "type": "string",
+                    "enum": [
+                        "X"
+                    ],
+                    "required": false
+                }
+            },
+            "body": null,
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "ItemType": {
+                            "type": "string",
+                            "enum": [
+                                "APPOINTMENT",
+                                "EVENT",
+                                "ASSIGN"
+                            ]
+                        },
+                        "id": {
+                            "type": "integer"
+                        },
+                        "date": {
+                            "type": "string"
+                        },
+                        "AtomicDate": {
+                            "type": "integer"
+                        },
+                        "fromTime": {
+                            "type": "string"
+                        },
+                        "toTime": {
+                            "type": "string"
+                        },
+                        "AllDay": {
+                            "type": "string"
+                        },
+                        "Name": {
+                            "type": "string"
+                        },
+                        "Clinic_BusinessId": {
+                            "type": "integer"
+                        },
+                        "Dentist_PersonId": {
+                            "type": "integer"
+                        },
+                        "PatientName": {
+                            "type": "string"
+                        },
+                        "MobilePhone": {
+                            "type": "string"
+                        },
+                        "Email": {
+                            "type": "string"
+                        },
+                        "StatusId": {
+                            "type": "integer"
+                        },
+                        "Canceled": {
+                            "type": "string"
+                        },
+                        "Deleted": {
+                            "type": "string"
+                        },
+                        "Notes": {
+                            "type": "string"
+                        },
+                        "Session": {
+                            "type": "integer"
+                        },
+                        "Sequence": {
+                            "type": "integer"
+                        },
+                        "CreateUserId": {
+                            "type": "integer"
+                        },
+                        "CreateUserName": {
+                            "type": "string"
+                        },
+                        "z_LastChange_Date": {
+                            "type": "string"
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "GET /appointment/list_categories": {
+            "params": [],
+            "body": null,
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "id": {
+                            "type": "integer"
+                        },
+                        "Description": {
+                            "type": "string"
+                        },
+                        "Color": {
+                            "type": "string"
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "GET /appointment/list_info": {
+            "params": {
+                "subscriber_id": {
+                    "type": "string",
+                    "required": true
+                },
+                "from": {
+                    "type": "string",
+                    "required": true
+                },
+                "to": {
+                    "type": "string",
+                    "required": true
+                },
+                "business_id": {
+                    "type": "integer",
+                    "required": false
+                },
+                "group_by": {
+                    "type": "string",
+                    "required": false
+                },
+                "NoListCanceled": {
+                    "type": "string",
+                    "enum": [
+                        "X"
+                    ],
+                    "required": false
+                }
+            },
+            "body": null,
+            "response": {
+                "type": "object",
+                "properties": {
+                    "From": {
+                        "type": "string"
+                    },
+                    "To": {
+                        "type": "string"
+                    },
+                    "ClinicId": {
+                        "type": "number"
+                    },
+                    "ScheduledTotal": {
+                        "type": "number"
+                    },
+                    "FirsAppointmentTotal": {
+                        "type": "number"
+                    },
+                    "MissedAppointmentTotal": {
+                        "type": "number"
+                    },
+                    "Category": {
+                        "type": "list",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "categoria_do_cliente": {
+                                    "type": "string"
+                                }
+                            },
+                            "required": []
+                        }
+                    }
+                },
+                "required": []
+            }
+        },
+        "GET /appointment/schedule_occupation": {
+            "params": {
+                "subscriber_id": {
+                    "type": "string",
+                    "required": true
+                },
+                "from": {
+                    "type": "string",
+                    "required": true
+                },
+                "to": {
+                    "type": "string",
+                    "required": true
+                },
+                "business_id": {
+                    "type": "integer",
+                    "required": true
+                },
+                "group_by": {
+                    "type": "string",
+                    "required": false
+                }
+            },
+            "body": null,
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "TotalValidScheduleTime": {
+                            "type": "integer"
+                        },
+                        "TotalAppointmentTime": {
+                            "type": "integer"
+                        },
+                        "TotalEvent": {
+                            "type": "string"
+                        },
+                        "TotalBusy": {
+                            "type": "number"
+                        },
+                        "month": {
+                            "type": "string"
+                        },
+                        "Ocupaccion": {
+                            "type": "string"
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "GET /appointment/status_list": {
+            "params": {
+                "subscriber_id": {
+                    "type": "string",
+                    "required": true
+                }
+            },
+            "body": null,
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "Description": {
+                            "type": "string"
+                        },
+                        "Color": {
+                            "type": "string"
+                        },
+                        "z_LastChange_UserId": {
+                            "type": "any"
+                        },
+                        "Type": {
+                            "type": "string"
+                        },
+                        "Reference": {
+                            "type": "string"
+                        },
+                        "Active": {
+                            "type": "string"
+                        },
+                        "ReferenceType": {
+                            "type": "any"
+                        },
+                        "z_LastChange_Date": {
+                            "type": "any"
+                        },
+                        "id": {
+                            "type": "number"
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "GET /business/list": {
+            "params": {
+                "subscriber_id": {
+                    "type": "string",
+                    "required": true
+                }
+            },
+            "body": null,
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "id": {
+                            "type": "integer"
+                        },
+                        "CompanyId": {
+                            "type": "integer"
+                        },
+                        "BusinessName": {
+                            "type": "string"
+                        },
+                        "Name": {
+                            "type": "string"
+                        },
+                        "Address": {
+                            "type": "string"
+                        },
+                        "Email": {
+                            "type": "string"
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "GET /business/list_available_times": {
+            "params": {
+                "professionalId": {
+                    "type": "integer",
+                    "required": true
+                },
+                "clinicId": {
+                    "type": "integer",
+                    "required": true
+                },
+                "fromDate": {
+                    "type": "string",
+                    "required": true
+                },
+                "toDate": {
+                    "type": "string",
+                    "required": true
+                }
+            },
+            "body": null,
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "date": {
+                            "type": "number"
+                        },
+                        "slots": {
+                            "type": "list",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "slotTime": {
+                                        "type": "number"
+                                    },
+                                    "toTime": {
+                                        "type": "string"
+                                    },
+                                    "fromTime": {
+                                        "type": "string"
+                                    }
+                                },
+                                "required": []
+                            }
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "GET /business/list_chairs": {
+            "params": {
+                "subscriber_id": {
+                    "type": "string",
+                    "required": true
+                },
+                "Clinic_BusinessId": {
+                    "type": "integer",
+                    "required": true
+                }
+            },
+            "body": null,
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "id": {
+                            "type": "integer"
+                        },
+                        "BusinessId": {
+                            "type": "integer"
+                        },
+                        "Name": {
+                            "type": "string"
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "GET /crm/list_active_campaigns": {
+            "params": {
+                "subscriber_id": {
+                    "type": "string",
+                    "required": true
+                }
+            },
+            "body": null,
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "Name": {
+                            "type": "string"
+                        },
+                        "Status": {
+                            "type": "string"
+                        },
+                        "Description": {
+                            "type": "string"
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "GET /estimates/get": {
+            "params": {
+                "subscriber_id": {
+                    "type": "string",
+                    "required": true
+                },
+                "treatment_id": {
+                    "type": "integer",
+                    "required": true
+                }
+            },
+            "body": null,
+            "response": {
+                "type": "object",
+                "properties": {
+                    "Patient_PersonId": {
+                        "type": "integer"
+                    },
+                    "CreateDate": {
+                        "type": "string"
+                    },
+                    "PaymentTypePlan": {
+                        "type": "string"
+                    },
+                    "BusinessId": {
+                        "type": "integer"
+                    },
+                    "Dentist_PersonId": {
+                        "type": "integer"
+                    },
+                    "CurrentChargePaymentPlanId": {
+                        "type": "integer"
+                    },
+                    "Status": {
+                        "type": "string"
+                    },
+                    "id": {
+                        "type": "integer"
+                    },
+                    "ProcedureList": {
+                        "type": "list",
+                        "items": {
+                            "type": "object"
+                        }
+                    }
+                },
+                "required": []
+            }
+        },
+        "GET /estimates/list": {
+            "params": {
+                "subscriber_id": {
+                    "type": "string",
+                    "required": true
+                },
+                "from": {
+                    "type": "string",
+                    "required": true
+                },
+                "to": {
+                    "type": "string",
+                    "required": true
+                },
+                "status": {
+                    "type": "string",
+                    "enum": [
+                        "ALL",
+                        "OPEN",
+                        "APPROVED",
+                        "REJECTED",
+                        "REJECTED_OPPORTUNITY",
+                        "FOLLOWUP"
+                    ],
+                    "required": false
+                },
+                "clinic_id": {
+                    "type": "integer",
+                    "required": false
+                }
+            },
+            "body": null,
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "id": {
+                            "type": "integer"
+                        },
+                        "TreatmentId": {
+                            "type": "integer"
+                        },
+                        "Status": {
+                            "type": "string",
+                            "enum": [
+                                "OPEN",
+                                "APPROVED",
+                                "REJECTED",
+                                "REJECTED_OPPORTUNITY",
+                                "FOLLOWUP"
+                            ]
+                        },
+                        "CreateDate": {
+                            "type": "string"
+                        },
+                        "Date": {
+                            "type": "string"
+                        },
+                        "ApprovedDate": {
+                            "type": "string"
+                        },
+                        "RejectedDate": {
+                            "type": "string"
+                        },
+                        "FollowUpDate": {
+                            "type": "string"
+                        },
+                        "FollowUpUpdateDate": {
+                            "type": "string"
+                        },
+                        "LastChange_Date": {
+                            "type": "string"
+                        },
+                        "Amount": {
+                            "type": "number"
+                        },
+                        "DiscountPercentage": {
+                            "type": "number"
+                        },
+                        "DiscountAmount": {
+                            "type": "number"
+                        },
+                        "BusinessId": {
+                            "type": "integer"
+                        },
+                        "ProfessionalId": {
+                            "type": "integer"
+                        },
+                        "ProfessionalName": {
+                            "type": "string"
+                        },
+                        "PatientId": {
+                            "type": "integer"
+                        },
+                        "PatientName": {
+                            "type": "string"
+                        },
+                        "PatientMobilePhone": {
+                            "type": "string"
+                        },
+                        "Notes": {
+                            "type": "string"
+                        },
+                        "Cached": {
+                            "type": "boolean"
+                        },
+                        "ProcedureList": {
+                            "type": "list",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "id": {
+                                        "type": "integer"
+                                    },
+                                    "TreatmentId": {
+                                        "type": "integer"
+                                    },
+                                    "OperationDescription": {
+                                        "type": "string"
+                                    },
+                                    "Procedure_CharacteristicId": {
+                                        "type": "integer"
+                                    },
+                                    "SpecialtyId": {
+                                        "type": "integer"
+                                    },
+                                    "BillType": {
+                                        "type": "string",
+                                        "enum": [
+                                            "CHARGE",
+                                            "CLAIM"
+                                        ]
+                                    },
+                                    "Amount": {
+                                        "type": "number"
+                                    },
+                                    "FinalAmount": {
+                                        "type": "number"
+                                    },
+                                    "StatusId": {
+                                        "type": "integer"
+                                    },
+                                    "StatusDescription": {
+                                        "type": "string"
+                                    },
+                                    "Dentist_PersonId": {
+                                        "type": "integer"
+                                    },
+                                    "DentistName": {
+                                        "type": "string"
+                                    },
+                                    "Executed": {
+                                        "type": "string"
+                                    },
+                                    "ExecutedDate": {
+                                        "type": "string"
+                                    },
+                                    "NotApproved": {
+                                        "type": "string"
+                                    },
+                                    "Deleted": {
+                                        "type": "string"
+                                    },
+                                    "StepsList": {
+                                        "type": "list",
+                                        "items": {
+                                            "type": "object"
+                                        }
+                                    }
+                                },
+                                "required": []
+                            }
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "GET /financial/average_installments": {
+            "params": {
+                "subscriber_id": {
+                    "type": "string",
+                    "required": true
+                },
+                "from": {
+                    "type": "string",
+                    "required": true
+                },
+                "to": {
+                    "type": "string",
+                    "required": true
+                },
+                "business_id": {
+                    "type": "integer",
+                    "required": false
+                },
+                "group_by": {
+                    "type": "string",
+                    "required": false
+                }
+            },
+            "body": null,
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "month": {
+                            "type": "string"
+                        },
+                        "TotalPayments": {
+                            "type": "integer"
+                        },
+                        "TotalInstallments": {
+                            "type": "integer"
+                        },
+                        "AverageInstallments": {
+                            "type": "number"
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "GET /financial/list_cash_flow": {
+            "params": {
+                "subscriber_id": {
+                    "type": "string",
+                    "required": true
+                },
+                "from": {
+                    "type": "string",
+                    "required": true
+                },
+                "to": {
+                    "type": "string",
+                    "required": true
+                },
+                "business_id": {
+                    "type": "integer",
+                    "required": true
+                }
+            },
+            "body": null,
+            "response": {
+                "type": "object",
+                "properties": {
+                    "in": {
+                        "type": "number"
+                    },
+                    "out": {
+                        "type": "number"
+                    },
+                    "in_forecast": {
+                        "type": "number"
+                    },
+                    "out_forecast": {
+                        "type": "number"
+                    },
+                    "month": {
+                        "type": "string"
+                    },
+                    "cash": {
+                        "type": "number"
+                    },
+                    "bank_slip": {
+                        "type": "number"
+                    },
+                    "credit_card": {
+                        "type": "number"
+                    },
+                    "debit_card": {
+                        "type": "number"
+                    },
+                    "check": {
+                        "type": "number"
+                    },
+                    "transfer": {
+                        "type": "number"
+                    },
+                    "debit": {
+                        "type": "number"
+                    }
+                },
+                "required": []
+            }
+        },
+        "GET /financial/list_invoices": {
+            "params": {
+                "subscriber_id": {
+                    "type": "string",
+                    "required": true
+                },
+                "from": {
+                    "type": "string",
+                    "required": true
+                },
+                "to": {
+                    "type": "string",
+                    "required": true
+                },
+                "business_id": {
+                    "type": "integer",
+                    "required": false
+                }
+            },
+            "body": null,
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "ReferenceId": {
+                            "type": "integer"
+                        },
+                        "Amount": {
+                            "type": "number"
+                        },
+                        "Description": {
+                            "type": "string"
+                        },
+                        "PatientName": {
+                            "type": "string"
+                        },
+                        "PatientId": {
+                            "type": "integer"
+                        },
+                        "Date": {
+                            "type": "string"
+                        },
+                        "InvoiceId": {
+                            "type": "integer"
+                        },
+                        "Status": {
+                            "type": "string"
+                        },
+                        "PaymentReceived": {
+                            "type": "string"
+                        },
+                        "PaymentConfirmed": {
+                            "type": "string"
+                        },
+                        "InstallmentNumber": {
+                            "type": "integer"
+                        },
+                        "ReceiverBusinessId": {
+                            "type": "integer"
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "GET /financial/list_payments": {
+            "params": {
+                "subscriber_id": {
+                    "type": "string",
+                    "required": true
+                },
+                "from": {
+                    "type": "string",
+                    "required": true
+                },
+                "to": {
+                    "type": "string",
+                    "required": true
+                },
+                "business_id": {
+                    "type": "integer",
+                    "required": true
+                }
+            },
+            "body": null,
+            "response": {
+                "type": "object",
+                "properties": {
+                    "totalInForecastAmount": {
+                        "type": "number"
+                    },
+                    "totalPaymentsAmount": {
+                        "type": "number"
+                    },
+                    "totalDebitAmount": {
+                        "type": "number"
+                    }
+                },
+                "required": []
+            }
+        },
+        "GET /financial/list_receipt": {
+            "params": {
+                "subscriber_id": {
+                    "type": "string",
+                    "required": true
+                },
+                "from": {
+                    "type": "string",
+                    "required": true
+                },
+                "to": {
+                    "type": "string",
+                    "required": true
+                },
+                "business_id": {
+                    "type": "integer",
+                    "required": false
+                }
+            },
+            "body": null,
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "id": {
+                            "type": "integer"
+                        },
+                        "ReferenceId": {
+                            "type": "integer"
+                        },
+                        "Amount": {
+                            "type": "number"
+                        },
+                        "Description": {
+                            "type": "string"
+                        },
+                        "PatientName": {
+                            "type": "string"
+                        },
+                        "PatientId": {
+                            "type": "integer"
+                        },
+                        "ReceiptDate": {
+                            "type": "string"
+                        },
+                        "ReceiverBusinessId": {
+                            "type": "integer"
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "GET /financial/list_summary": {
+            "params": {
+                "subscriber_id": {
+                    "type": "string",
+                    "required": true
+                },
+                "from": {
+                    "type": "string",
+                    "required": true
+                },
+                "to": {
+                    "type": "string",
+                    "required": true
+                },
+                "business_id": {
+                    "type": "integer",
+                    "required": false
+                }
+            },
+            "body": null,
+            "response": {
+                "type": "object",
+                "properties": {
+                    "From": {
+                        "type": "string"
+                    },
+                    "To": {
+                        "type": "string"
+                    },
+                    "BusinessId": {
+                        "type": "integer"
+                    },
+                    "TotalSales": {
+                        "type": "number"
+                    },
+                    "TotalIncome": {
+                        "type": "number"
+                    },
+                    "TotalExpenses": {
+                        "type": "number"
+                    },
+                    "Type": {
+                        "type": "string"
+                    },
+                    "values": {
+                        "type": "list",
+                        "items": {
+                            "type": "object"
+                        }
+                    }
+                },
+                "required": []
+            }
+        },
+        "GET /group/list_subscribers": {
+            "params": [],
+            "body": null,
+            "response": {
+                "type": "object",
+                "properties": {
+                    "SubscriberBussinessUID": {
+                        "type": "string"
+                    },
+                    "Namespace": {
+                        "type": "string"
+                    }
+                },
+                "required": []
+            }
+        },
+        "GET /group/list_subscribers_clinics": {
+            "params": [],
+            "body": null,
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "Name": {
+                            "type": "string"
+                        },
+                        "Email": {
+                            "type": "string"
+                        },
+                        "NoLimitAptSameTime": {
+                            "type": "string"
+                        },
+                        "Address": {
+                            "type": "string"
+                        },
+                        "Active": {
+                            "type": "string"
+                        },
+                        "OtherLandline": {
+                            "type": "integer"
+                        },
+                        "WorkingDaysHours": {
+                            "type": "object"
+                        },
+                        "Landline": {
+                            "type": "integer"
+                        },
+                        "SubscriberBussinessUID": {
+                            "type": "string"
+                        },
+                        "SlotTime": {
+                            "type": "number"
+                        },
+                        "CompanyId": {
+                            "type": "integer"
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "GET /operational/list_misses_goals": {
+            "params": {
+                "subscriber_id": {
+                    "type": "string",
+                    "required": true
+                },
+                "from": {
+                    "type": "string",
+                    "required": true
+                },
+                "to": {
+                    "type": "string",
+                    "required": true
+                },
+                "business_id": {
+                    "type": "integer",
+                    "required": false
+                },
+                "isAPI": {
+                    "type": "string",
+                    "required": false
+                }
+            },
+            "body": null,
+            "response": {
+                "type": "object",
+                "properties": {
+                    "From": {
+                        "type": "string"
+                    },
+                    "To": {
+                        "type": "string"
+                    },
+                    "month": {
+                        "type": "string"
+                    },
+                    "Goal": {
+                        "type": "number"
+                    },
+                    "Misses": {
+                        "type": "number"
+                    }
+                },
+                "required": []
+            }
+        },
+        "GET /operational/list_sales_goals": {
+            "params": {
+                "subscriber_id": {
+                    "type": "string",
+                    "required": true
+                },
+                "from": {
+                    "type": "string",
+                    "required": true
+                },
+                "to": {
+                    "type": "string",
+                    "required": true
+                },
+                "business_id": {
+                    "type": "integer",
+                    "required": false
+                },
+                "isAPI": {
+                    "type": "string",
+                    "required": false
+                }
+            },
+            "body": null,
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "month": {
+                            "type": "string"
+                        },
+                        "From": {
+                            "type": "string"
+                        },
+                        "To": {
+                            "type": "string"
+                        },
+                        "Goal": {
+                            "type": "number"
+                        },
+                        "TotalRevenueAmount": {
+                            "type": "number"
+                        },
+                        "Projection": {
+                            "type": "number"
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "GET /patient/birthdays": {
+            "params": {
+                "subscriber_id": {
+                    "type": "string",
+                    "required": true
+                },
+                "date": {
+                    "type": "string",
+                    "required": false
+                }
+            },
+            "body": null,
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "PatientId": {
+                            "type": "integer"
+                        },
+                        "Name": {
+                            "type": "string"
+                        },
+                        "BirthDate": {
+                            "type": "string"
+                        },
+                        "Age": {
+                            "type": "integer"
+                        },
+                        "Email": {
+                            "type": "string"
+                        },
+                        "MobilePhone": {
+                            "type": "string"
+                        },
+                        "OtherDocumentId": {
+                            "type": "string"
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "GET /patient/get": {
+            "params": {
+                "subscriber_id": {
+                    "type": "string",
+                    "required": true
+                },
+                "PatientId": {
+                    "type": "integer",
+                    "required": false
+                },
+                "Name": {
+                    "type": "string",
+                    "required": false
+                },
+                "OtherDocumentId": {
+                    "type": "string",
+                    "required": false
+                },
+                "Phone": {
+                    "type": "string",
+                    "required": false
+                },
+                "Email": {
+                    "type": "string",
+                    "required": false
+                }
+            },
+            "body": null,
+            "response": {
+                "type": "object",
+                "properties": {
+                    "PatientId": {
+                        "type": "integer"
+                    },
+                    "Name": {
+                        "type": "string"
+                    },
+                    "Email": {
+                        "type": "string"
+                    },
+                    "Phone": {
+                        "type": "string"
+                    },
+                    "OtherDocumentId": {
+                        "type": "string"
+                    },
+                    "Status": {
+                        "type": "string",
+                        "enum": [
+                            "ACTIVE",
+                            "INACTIVE",
+                            "DELETED"
+                        ]
+                    },
+                    "BirthDate": {
+                        "type": "string"
+                    },
+                    "InsurancePlanName": {
+                        "type": "string"
+                    },
+                    "InsurancePlanNumber": {
+                        "type": "string"
+                    },
+                    "Address": {
+                        "type": "string"
+                    },
+                    "AddressNumber": {
+                        "type": "string"
+                    },
+                    "AddressComplement": {
+                        "type": "string"
+                    },
+                    "Neighborhood": {
+                        "type": "string"
+                    },
+                    "City": {
+                        "type": "string"
+                    },
+                    "State": {
+                        "type": "string"
+                    },
+                    "Zip": {
+                        "type": "string"
+                    }
+                },
+                "required": []
+            }
+        },
+        "GET /patient/list_appointments": {
+            "params": {
+                "PatientId": {
+                    "type": "integer",
+                    "required": true
+                }
+            },
+            "body": null,
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "id": {
+                            "type": "integer"
+                        },
+                        "AtomicDate": {
+                            "type": "integer"
+                        },
+                        "date": {
+                            "type": "string"
+                        },
+                        "PatientName": {
+                            "type": "string"
+                        },
+                        "fromTime": {
+                            "type": "string"
+                        },
+                        "toTime": {
+                            "type": "string"
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "GET /patient/list_estimates": {
+            "params": {
+                "subscriber_id": {
+                    "type": "string",
+                    "required": true
+                },
+                "from": {
+                    "type": "string",
+                    "required": true
+                },
+                "to": {
+                    "type": "string",
+                    "required": true
+                },
+                "business_id": {
+                    "type": "integer",
+                    "required": false
+                }
+            },
+            "body": null,
+            "response": {
+                "type": "object",
+                "properties": {
+                    "From": {
+                        "type": "string"
+                    },
+                    "To": {
+                        "type": "string"
+                    },
+                    "BusinessId": {
+                        "type": "integer"
+                    },
+                    "ApprovedQuantity": {
+                        "type": "integer"
+                    },
+                    "ApprovedTotalAmount": {
+                        "type": "number"
+                    },
+                    "FollowUpQuantity": {
+                        "type": "integer"
+                    },
+                    "FollowUpTotalAmount": {
+                        "type": "number"
+                    },
+                    "OpenQuantity": {
+                        "type": "integer"
+                    },
+                    "OpenTotalAmount": {
+                        "type": "number"
+                    },
+                    "RejectedQuantity": {
+                        "type": "integer"
+                    },
+                    "RejectedTotalAmount": {
+                        "type": "number"
+                    }
+                },
+                "required": []
+            }
+        },
+        "GET /payment/list": {
+            "params": {
+                "subscriber_id": {
+                    "type": "string",
+                    "required": true
+                },
+                "from": {
+                    "type": "string",
+                    "required": true
+                },
+                "to": {
+                    "type": "string",
+                    "required": true
+                },
+                "include_total_amount": {
+                    "type": "string",
+                    "required": false
+                },
+                "get_amount_with_discounts": {
+                    "type": "string",
+                    "required": false
+                },
+                "date_type": {
+                    "type": "string",
+                    "required": false
+                },
+                "search_type": {
+                    "type": "string",
+                    "enum": [
+                        "PAID",
+                        "DUE_DATE"
+                    ],
+                    "required": false
+                }
+            },
+            "body": null,
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "id": {
+                            "type": "integer"
+                        },
+                        "PaymentReceived": {
+                            "type": "string"
+                        },
+                        "DueDateAtomic": {
+                            "type": "integer"
+                        },
+                        "CheckOutDate": {
+                            "type": "string"
+                        },
+                        "Amount": {
+                            "type": "number"
+                        },
+                        "DueDate": {
+                            "type": "string"
+                        },
+                        "ReceiverBusinessId": {
+                            "type": "integer"
+                        },
+                        "CheckOutAtomicTime": {
+                            "type": "integer"
+                        },
+                        "PaymentDate": {
+                            "type": "string"
+                        },
+                        "PaymentConfirmed": {
+                            "type": "string"
+                        },
+                        "ConfirmedDate": {
+                            "type": "string"
+                        },
+                        "ConfirmedDateAtomic": {
+                            "type": "integer"
+                        },
+                        "InstallmentsCount": {
+                            "type": "string"
+                        },
+                        "z_LastChange_UserId": {
+                            "type": "integer"
+                        },
+                        "CheckOutUserId": {
+                            "type": "integer"
+                        },
+                        "InstallmentNumber": {
+                            "type": "string"
+                        },
+                        "PostDate": {
+                            "type": "string"
+                        },
+                        "CheckOutDateAtomic": {
+                            "type": "string"
+                        },
+                        "PatientId": {
+                            "type": "integer"
+                        },
+                        "PaymentHeaderId": {
+                            "type": "integer"
+                        },
+                        "ReceivedDateAtomic": {
+                            "type": "integer"
+                        },
+                        "ReceivedDate": {
+                            "type": "string"
+                        },
+                        "PostDateAtomic": {
+                            "type": "string"
+                        },
+                        "z_LastChange_Date": {
+                            "type": "string"
+                        },
+                        "PaymentForm": {
+                            "type": "string"
+                        },
+                        "PatientName": {
+                            "type": "string"
+                        },
+                        "TreatmentId": {
+                            "type": "integer"
+                        },
+                        "TotalPostAmount": {
+                            "type": "number"
+                        },
+                        "AmountWithDiscounts": {
+                            "type": "number"
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "GET /payment/list_reconcile_claim": {
+            "params": {
+                "subscriber_id": {
+                    "type": "string",
+                    "required": true
+                },
+                "from": {
+                    "type": "string",
+                    "required": true
+                },
+                "to": {
+                    "type": "string",
+                    "required": true
+                },
+                "type": {
+                    "type": "string",
+                    "enum": [
+                        "ALL",
+                        "OPEN",
+                        "DISPUTE",
+                        "REJECT",
+                        "PARTIAL_PAID",
+                        "PAID"
+                    ],
+                    "required": true
+                },
+                "claimNumber": {
+                    "type": "string",
+                    "required": false
+                }
+            },
+            "body": null,
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "id": {
+                            "type": "number"
+                        },
+                        "AtomicDate": {
+                            "type": "integer"
+                        },
+                        "Amount": {
+                            "type": "number"
+                        },
+                        "ClaimNumber": {
+                            "type": "number"
+                        },
+                        "PersonId": {
+                            "type": "number"
+                        },
+                        "PatientName": {
+                            "type": "string"
+                        },
+                        "TreatmentId": {
+                            "type": "number"
+                        },
+                        "ProcedureName": {
+                            "type": "string"
+                        },
+                        "PriceListName": {
+                            "type": "number"
+                        },
+                        "ReconcileDate": {
+                            "type": "string"
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "GET /procedures/list": {
+            "params": [],
+            "body": null,
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "id": {
+                            "type": "integer"
+                        },
+                        "PriceListId": {
+                            "type": "integer"
+                        },
+                        "ProcedureExpertiseName": {
+                            "type": "string"
+                        },
+                        "ProcedureName": {
+                            "type": "string"
+                        },
+                        "Type": {
+                            "type": "string"
+                        },
+                        "PriceListName": {
+                            "type": "string"
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "GET /procedures/list_specialties": {
+            "params": {
+                "subscriber_id": {
+                    "type": "string",
+                    "required": true
+                }
+            },
+            "body": null,
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "id": {
+                            "type": "integer"
+                        },
+                        "Active": {
+                            "type": "string"
+                        },
+                        "Description": {
+                            "type": "string"
+                        },
+                        "Language": {
+                            "type": "string"
+                        },
+                        "Type": {
+                            "type": "string"
+                        },
+                        "z_LastChange_Date": {
+                            "type": "string"
+                        },
+                        "z_LastChange_UserId": {
+                            "type": "integer"
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "GET /professional/list_all_professionals": {
+            "params": {
+                "fromOnlineScheduling": {
+                    "type": "boolean",
+                    "required": false
+                }
+            },
+            "body": null,
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "id": {
+                            "type": "number"
+                        },
+                        "name": {
+                            "type": "string"
+                        },
+                        "cpf": {
+                            "type": "string"
+                        },
+                        "email": {
+                            "type": "string"
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "GET /sales/estimates_and_conversion": {
+            "params": {
+                "subscriber_id": {
+                    "type": "string",
+                    "required": true
+                },
+                "from": {
+                    "type": "string",
+                    "required": true
+                },
+                "to": {
+                    "type": "string",
+                    "required": true
+                },
+                "business_id": {
+                    "type": "integer",
+                    "required": false
+                },
+                "group_by": {
+                    "type": "string",
+                    "required": false
+                }
+            },
+            "body": null,
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "month": {
+                            "type": "string"
+                        },
+                        "APPROVED": {
+                            "type": "object",
+                            "properties": {
+                                "TotalEstimates": {
+                                    "type": "integer"
+                                },
+                                "TotalEstimatesAmount": {
+                                    "type": "number"
+                                },
+                                "AverageTicket": {
+                                    "type": "number"
+                                }
+                            },
+                            "required": []
+                        },
+                        "REJECTED": {
+                            "type": "object",
+                            "properties": {
+                                "TotalEstimates": {
+                                    "type": "integer"
+                                },
+                                "TotalEstimatesAmount": {
+                                    "type": "number"
+                                },
+                                "AverageTicket": {
+                                    "type": "number"
+                                }
+                            },
+                            "required": []
+                        },
+                        "OPEN": {
+                            "type": "object",
+                            "properties": {
+                                "TotalEstimates": {
+                                    "type": "integer"
+                                },
+                                "TotalEstimatesAmount": {
+                                    "type": "number"
+                                },
+                                "AverageTicket": {
+                                    "type": "number"
+                                }
+                            },
+                            "required": []
+                        },
+                        "FOLLOWUP": {
+                            "type": "object",
+                            "properties": {
+                                "TotalEstimates": {
+                                    "type": "integer"
+                                },
+                                "TotalEstimatesAmount": {
+                                    "type": "number"
+                                },
+                                "AverageTicket": {
+                                    "type": "number"
+                                }
+                            },
+                            "required": []
+                        },
+                        "REJECTED_OPPORTUNITY": {
+                            "type": "object",
+                            "properties": {
+                                "TotalEstimates": {
+                                    "type": "integer"
+                                },
+                                "TotalEstimatesAmount": {
+                                    "type": "number"
+                                },
+                                "AverageTicket": {
+                                    "type": "number"
+                                }
+                            },
+                            "required": []
+                        },
+                        "TOTAL": {
+                            "type": "object",
+                            "properties": {
+                                "TotalEstimates": {
+                                    "type": "integer"
+                                },
+                                "TotalEstimatesAmount": {
+                                    "type": "number"
+                                },
+                                "AverageTicket": {
+                                    "type": "number"
+                                }
+                            },
+                            "required": []
+                        },
+                        "Conversion": {
+                            "type": "any"
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "GET /sales/expertise_revenue": {
+            "params": {
+                "subscriber_id": {
+                    "type": "string",
+                    "required": true
+                },
+                "from": {
+                    "type": "string",
+                    "required": true
+                },
+                "to": {
+                    "type": "string",
+                    "required": true
+                },
+                "businessId": {
+                    "type": "integer",
+                    "required": false
+                },
+                "patientId": {
+                    "type": "integer",
+                    "required": false
+                }
+            },
+            "body": null,
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "month": {
+                            "type": "string"
+                        },
+                        "Expertise": {
+                            "type": "string"
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "GET /sales/sales_oportunities": {
+            "params": {
+                "subscriber_id": {
+                    "type": "string",
+                    "required": true
+                },
+                "from": {
+                    "type": "string",
+                    "required": true
+                },
+                "to": {
+                    "type": "string",
+                    "required": true
+                },
+                "business_id": {
+                    "type": "integer",
+                    "required": false
+                }
+            },
+            "body": null,
+            "response": {
+                "type": "map",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "month": {
+                            "type": "string"
+                        },
+                        "totalAmount": {
+                            "type": "number"
+                        },
+                        "totalApprovedAmount": {
+                            "type": "number"
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "GET /security/list_users": {
+            "params": {
+                "subscriber_id": {
+                    "type": "string",
+                    "required": true
+                }
+            },
+            "body": null,
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "id": {
+                            "type": "number"
+                        },
+                        "UserName": {
+                            "type": "string"
+                        },
+                        "FullName": {
+                            "type": "string"
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "POST /appointment/cancel_appointment": {
+            "params": [],
+            "body": {
+                "type": "object",
+                "properties": {
+                    "subscriber_id": {
+                        "type": "string"
+                    },
+                    "id": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "subscriber_id",
+                    "id"
+                ]
+            },
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "OtherPhones": {
+                            "type": "string"
+                        },
+                        "ShedulingReason": {
+                            "type": "string"
+                        },
+                        "AtomicDate": {
+                            "type": "number"
+                        },
+                        "CreateUserId": {
+                            "type": "number"
+                        },
+                        "Date": {
+                            "type": "string"
+                        },
+                        "Id": {
+                            "type": "number"
+                        },
+                        "Type": {
+                            "type": "string"
+                        },
+                        "MobilePhone": {
+                            "type": "string"
+                        },
+                        "SK_DateFirstTime": {
+                            "type": "number"
+                        },
+                        "Deleted": {
+                            "type": "string"
+                        },
+                        "OtherDocumentId": {
+                            "type": "string"
+                        },
+                        "ToTime": {
+                            "type": "string"
+                        },
+                        "FromTime": {
+                            "type": "string"
+                        },
+                        "Email": {
+                            "type": "string"
+                        },
+                        "Clinic_BusinessId": {
+                            "type": "number"
+                        },
+                        "Dentist_PersonId": {
+                            "type": "number"
+                        },
+                        "NotesPatient": {
+                            "type": "string"
+                        },
+                        "PatientName": {
+                            "type": "string"
+                        },
+                        "IsOnlineScheduling": {
+                            "type": "boolean"
+                        },
+                        "ShedulingAccepted": {
+                            "type": "boolean"
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "POST /appointment/confirm_appointment": {
+            "params": [],
+            "body": {
+                "type": "object",
+                "properties": {
+                    "subscriber_id": {
+                        "type": "string"
+                    },
+                    "id": {
+                        "type": "number"
+                    }
+                },
+                "required": [
+                    "subscriber_id",
+                    "id"
+                ]
+            },
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "Date": {
+                            "type": "string"
+                        },
+                        "AtomicDate": {
+                            "type": "number"
+                        },
+                        "PatientName": {
+                            "type": "string"
+                        },
+                        "FromTime": {
+                            "type": "string"
+                        },
+                        "ToTime": {
+                            "type": "string"
+                        },
+                        "MobilePhone": {
+                            "type": "string"
+                        },
+                        "OtherDocumentId": {
+                            "type": "string"
+                        },
+                        "PatientConfirm": {
+                            "type": "string"
+                        },
+                        "PatientMessage": {
+                            "type": "string"
+                        },
+                        "Email": {
+                            "type": "string"
+                        },
+                        "CreateUserId": {
+                            "type": "number"
+                        },
+                        "Type": {
+                            "type": "string"
+                        },
+                        "Clinic_BusinessId": {
+                            "type": "number"
+                        },
+                        "Dentist_PersonId": {
+                            "type": "number"
+                        },
+                        "IsOnlineScheduling": {
+                            "type": "boolean"
+                        },
+                        "OtherPhones": {
+                            "type": "string"
+                        },
+                        "ShedulingReason": {
+                            "type": "string"
+                        },
+                        "StatusId": {
+                            "type": "number"
+                        },
+                        "StatusDescription": {
+                            "type": "string"
+                        },
+                        "id": {
+                            "type": "number"
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "POST /appointment/create_appointment_by_api": {
+            "params": [],
+            "body": {
+                "type": "object",
+                "properties": {
+                    "Patient_PersonId": {
+                        "type": "integer"
+                    },
+                    "PatientName": {
+                        "type": "string"
+                    },
+                    "MobilePhone": {
+                        "type": "string"
+                    },
+                    "Email": {
+                        "type": "string"
+                    },
+                    "fromTime": {
+                        "type": "string"
+                    },
+                    "toTime": {
+                        "type": "string"
+                    },
+                    "date": {
+                        "type": "string"
+                    },
+                    "Clinic_BusinessId": {
+                        "type": "integer"
+                    },
+                    "Dentist_PersonId": {
+                        "type": "integer"
+                    },
+                    "ScheduleToId": {
+                        "type": "integer"
+                    },
+                    "ScheduleToType": {
+                        "type": "string",
+                        "enum": [
+                            "CHAIR"
+                        ]
+                    },
+                    "Procedures": {
+                        "type": "string"
+                    },
+                    "CategoryId": {
+                        "type": "integer"
+                    },
+                    "CategoryDescription": {
+                        "type": "string"
+                    },
+                    "CategoryColor": {
+                        "type": "string"
+                    }
+                },
+                "required": []
+            },
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "Status": {
+                            "type": "string"
+                        },
+                        "id": {
+                            "type": "integer"
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "POST /appointment/create_online_scheduling": {
+            "params": [],
+            "body": {
+                "type": "object",
+                "properties": {
+                    "CodeLink": {
+                        "type": "integer"
+                    },
+                    "PatientName": {
+                        "type": "string"
+                    },
+                    "SchedulingReason": {
+                        "type": "string"
+                    },
+                    "MobilePhone": {
+                        "type": "string"
+                    },
+                    "OtherPhones": {
+                        "type": "string"
+                    },
+                    "OtherDocumentId": {
+                        "type": "string"
+                    },
+                    "Email": {
+                        "type": "string"
+                    },
+                    "NotesPatient": {
+                        "type": "string"
+                    },
+                    "fromTime": {
+                        "type": "string"
+                    },
+                    "toTime": {
+                        "type": "string"
+                    },
+                    "IsOnlineScheduling": {
+                        "type": "boolean"
+                    },
+                    "date": {
+                        "type": "string"
+                    },
+                    "Type": {
+                        "type": "string"
+                    },
+                    "Dentist_PersonId": {
+                        "type": "integer"
+                    },
+                    "Clinic_BusinessId": {
+                        "type": "integer"
+                    },
+                    "AlreadyPatient": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "CodeLink",
+                    "PatientName",
+                    "MobilePhone",
+                    "fromTime",
+                    "toTime",
+                    "IsOnlineScheduling",
+                    "date",
+                    "Dentist_PersonId",
+                    "Clinic_BusinessId"
+                ]
+            },
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "Status": {
+                            "type": "string"
+                        },
+                        "id": {
+                            "type": "integer"
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "POST /crm/add_leads": {
+            "params": [],
+            "body": {
+                "type": "object",
+                "properties": {
+                    "subscriber_id": {
+                        "type": "string"
+                    },
+                    "Name": {
+                        "type": "string"
+                    },
+                    "Email": {
+                        "type": "string"
+                    },
+                    "Phone": {
+                        "type": "string"
+                    },
+                    "BoardName": {
+                        "type": "string"
+                    },
+                    "Notes": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "subscriber_id",
+                    "BoardName"
+                ]
+            },
+            "response": {
+                "type": "object",
+                "properties": {
+                    "Message": {
+                        "type": "string"
+                    },
+                    "Error": {
+                        "type": "string"
+                    }
+                },
+                "required": []
+            }
+        },
+        "POST /file/upload": {
+            "params": [],
+            "body": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "ResponseWebhookUrl": {
+                            "type": "string"
+                        },
+                        "Url": {
+                            "type": "string"
+                        },
+                        "LocalFile": {
+                            "type": "string"
+                        },
+                        "PatientId": {
+                            "type": "number"
+                        },
+                        "PatientImportedId": {
+                            "type": "string"
+                        },
+                        "PatientOtherDocument": {
+                            "type": "string"
+                        },
+                        "PatientName": {
+                            "type": "string"
+                        },
+                        "FileName": {
+                            "type": "string"
+                        },
+                        "FileNotes": {
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "Url",
+                        "LocalFile"
+                    ]
+                }
+            },
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "ResponseWebhookUrl": {
+                            "type": "string"
+                        },
+                        "PatientName": {
+                            "type": "string"
+                        },
+                        "PatientId": {
+                            "type": "number"
+                        },
+                        "Url": {
+                            "type": "string"
+                        },
+                        "LocalFile": {
+                            "type": "string"
+                        },
+                        "Status": {
+                            "type": "string",
+                            "enum": [
+                                "SUCCESS",
+                                "ERROR"
+                            ]
+                        },
+                        "Message": {
+                            "type": "string"
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "POST /franchise/create_goals": {
+            "params": [],
+            "body": {
+                "type": "object",
+                "properties": {
+                    "subscriber_id": {
+                        "type": "string"
+                    },
+                    "Name": {
+                        "type": "string"
+                    },
+                    "TransName": {
+                        "type": "string"
+                    },
+                    "Type": {
+                        "type": "string"
+                    },
+                    "TypeValue": {
+                        "type": "string",
+                        "enum": [
+                            "Amount",
+                            "Quantity",
+                            "Percent"
+                        ]
+                    },
+                    "TrackType": {
+                        "type": "string"
+                    },
+                    "BusinessId": {
+                        "type": "integer"
+                    },
+                    "From": {
+                        "type": "integer"
+                    },
+                    "To": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "subscriber_id",
+                    "Name"
+                ]
+            },
+            "response": {
+                "type": "object"
+            }
+        },
+        "POST /franchise/update_goals": {
+            "params": [],
+            "body": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "subscriber_id": {
+                        "type": "string"
+                    },
+                    "Name": {
+                        "type": "string"
+                    },
+                    "TransName": {
+                        "type": "string"
+                    },
+                    "Franchise": {
+                        "type": "string",
+                        "enum": [
+                            "X"
+                        ]
+                    },
+                    "New": {
+                        "type": "string",
+                        "enum": [
+                            "X"
+                        ]
+                    },
+                    "Type": {
+                        "type": "string"
+                    },
+                    "TypeValue": {
+                        "type": "string",
+                        "enum": [
+                            "Amount",
+                            "Quantity",
+                            "Percent"
+                        ]
+                    },
+                    "TrackType": {
+                        "type": "string"
+                    },
+                    "BusinessId": {
+                        "type": "integer"
+                    },
+                    "From": {
+                        "type": "integer"
+                    },
+                    "To": {
+                        "type": "integer"
+                    }
+                },
+                "required": [
+                    "subscriber_id",
+                    "Name",
+                    "id"
+                ]
+            },
+            "response": {
+                "type": "object"
+            }
+        },
+        "POST /migration/connection": {
+            "params": [],
+            "body": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "SubscriptionId": {
+                            "type": "string"
+                        },
+                        "DataAccess": {
+                            "type": "object",
+                            "properties": {
+                                "DatabaseType": {
+                                    "type": "string"
+                                },
+                                "MigrationType": {
+                                    "type": "string"
+                                },
+                                "Host": {
+                                    "type": "string"
+                                },
+                                "Password": {
+                                    "type": "string"
+                                },
+                                "Database": {
+                                    "type": "string"
+                                },
+                                "User": {
+                                    "type": "string"
+                                }
+                            },
+                            "required": []
+                        }
+                    },
+                    "required": []
+                }
+            },
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "SubscriptionId": {
+                            "type": "string"
+                        },
+                        "Status": {
+                            "type": "string"
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "POST /migration/file": {
+            "params": [],
+            "body": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "SubscriptionId": {
+                            "type": "string"
+                        },
+                        "DataAccess": {
+                            "type": "object",
+                            "properties": {
+                                "FileName": {
+                                    "type": "string"
+                                },
+                                "DatabaseType": {
+                                    "type": "string"
+                                },
+                                "MigrationType": {
+                                    "type": "string"
+                                }
+                            },
+                            "required": []
+                        }
+                    },
+                    "required": []
+                }
+            },
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "SubscriptionId": {
+                            "type": "string"
+                        },
+                        "Status": {
+                            "type": "string"
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "POST /migration/file/upload": {
+            "params": [],
+            "body": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "SubscriptionId": {
+                            "type": "string"
+                        },
+                        "DataAccess": {
+                            "type": "object",
+                            "properties": {
+                                "FileName": {
+                                    "type": "string"
+                                }
+                            },
+                            "required": []
+                        }
+                    },
+                    "required": []
+                }
+            },
+            "response": {
+                "type": "list",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "SubscriptionId": {
+                            "type": "string"
+                        },
+                        "UploadSignedUrl": {
+                            "type": "string"
+                        }
+                    },
+                    "required": []
+                }
+            }
+        },
+        "POST /patient/create": {
+            "params": [],
+            "body": {
+                "type": "object",
+                "properties": {
+                    "subscriber_id": {
+                        "type": "string"
+                    },
+                    "Name": {
+                        "type": "string"
+                    },
+                    "BirthDate": {
+                        "type": "string"
+                    },
+                    "Sex": {
+                        "type": "string",
+                        "enum": [
+                            "M",
+                            "F",
+                            "O"
+                        ]
+                    },
+                    "Email": {
+                        "type": "string"
+                    },
+                    "MobilePhone": {
+                        "type": "string"
+                    },
+                    "DocumentId": {
+                        "type": "string"
+                    },
+                    "OtherDocumentId": {
+                        "type": "string"
+                    },
+                    "Notes": {
+                        "type": "string"
+                    },
+                    "IgnoreSameName": {
+                        "type": "string",
+                        "enum": [
+                            "X"
+                        ]
+                    },
+                    "Address": {
+                        "type": "string"
+                    },
+                    "AddressNumber": {
+                        "type": "string"
+                    },
+                    "AddressComplement": {
+                        "type": "string"
+                    },
+                    "Neighborhood": {
+                        "type": "string"
+                    },
+                    "City": {
+                        "type": "string"
+                    },
+                    "State": {
+                        "type": "string"
+                    },
+                    "Zip": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "subscriber_id",
+                    "Name"
+                ]
+            },
+            "response": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "Name": {
+                        "type": "string"
+                    },
+                    "Active": {
+                        "type": "string"
+                    }
+                },
+                "required": []
+            }
+        },
+        "POST /patient/update": {
+            "params": [],
+            "body": {
+                "type": "object",
+                "properties": {
+                    "subscriber_id": {
+                        "type": "string"
+                    },
+                    "PatientId": {
+                        "type": "integer"
+                    },
+                    "Name": {
+                        "type": "string"
+                    },
+                    "BirthDate": {
+                        "type": "string"
+                    },
+                    "Sex": {
+                        "type": "string",
+                        "enum": [
+                            "M",
+                            "F",
+                            "O"
+                        ]
+                    },
+                    "Email": {
+                        "type": "string"
+                    },
+                    "MobilePhone": {
+                        "type": "string"
+                    },
+                    "DocumentId": {
+                        "type": "string"
+                    },
+                    "OtherDocumentId": {
+                        "type": "string"
+                    },
+                    "Notes": {
+                        "type": "string"
+                    },
+                    "IgnoreSameName": {
+                        "type": "string",
+                        "enum": [
+                            "X"
+                        ]
+                    },
+                    "Address": {
+                        "type": "string"
+                    },
+                    "AddressNumber": {
+                        "type": "string"
+                    },
+                    "AddressComplement": {
+                        "type": "string"
+                    },
+                    "Neighborhood": {
+                        "type": "string"
+                    },
+                    "City": {
+                        "type": "string"
+                    },
+                    "State": {
+                        "type": "string"
+                    },
+                    "Zip": {
+                        "type": "string"
+                    }
+                },
+                "required": [
+                    "subscriber_id",
+                    "PatientId"
+                ]
+            },
+            "response": {
+                "type": "object",
+                "properties": {
+                    "PatientId": {
+                        "type": "integer"
+                    },
+                    "Name": {
+                        "type": "string"
+                    },
+                    "Email": {
+                        "type": "string"
+                    },
+                    "Phone": {
+                        "type": "string"
+                    },
+                    "OtherDocumentId": {
+                        "type": "string"
+                    },
+                    "Status": {
+                        "type": "string",
+                        "enum": [
+                            "ACTIVE",
+                            "INACTIVE",
+                            "DELETED"
+                        ]
+                    },
+                    "BirthDate": {
+                        "type": "string"
+                    },
+                    "InsurancePlanName": {
+                        "type": "string"
+                    },
+                    "InsurancePlanNumber": {
+                        "type": "string"
+                    },
+                    "Address": {
+                        "type": "string"
+                    },
+                    "AddressNumber": {
+                        "type": "string"
+                    },
+                    "AddressComplement": {
+                        "type": "string"
+                    },
+                    "Neighborhood": {
+                        "type": "string"
+                    },
+                    "City": {
+                        "type": "string"
+                    },
+                    "State": {
+                        "type": "string"
+                    },
+                    "Zip": {
+                        "type": "string"
+                    }
+                },
+                "required": []
+            }
+        },
+        "POST /products/orders": {
+            "params": [],
+            "body": {
+                "type": "object",
+                "properties": {
+                    "clinic": {
+                        "type": "string"
+                    },
+                    "orderCode": {
+                        "type": "string"
+                    },
+                    "orderDate": {
+                        "type": "string"
+                    },
+                    "products": {
+                        "type": "list",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "code": {
+                                    "type": "string"
+                                },
+                                "name": {
+                                    "type": "string"
+                                },
+                                "description": {
+                                    "type": "string"
+                                },
+                                "quantity": {
+                                    "type": "number"
+                                },
+                                "unitPrice": {
+                                    "type": "number"
+                                },
+                                "unitOfMeasurement": {
+                                    "type": "string",
+                                    "enum": [
+                                        "UN",
+                                        "CT",
+                                        "CX",
+                                        "PT",
+                                        "RL",
+                                        "ML",
+                                        "SR",
+                                        "DS",
+                                        "UI",
+                                        "FA",
+                                        "G",
+                                        "AP",
+                                        "US",
+                                        "F"
+                                    ]
+                                },
+                                "expirationDate": {
+                                    "type": "string"
+                                },
+                                "lot": {
+                                    "type": "string"
+                                },
+                                "brand": {
+                                    "type": "string"
+                                },
+                                "supplier": {
+                                    "type": "string"
+                                },
+                                "storageLocation": {
+                                    "type": "string"
+                                },
+                                "notes": {
+                                    "type": "string"
+                                }
+                            },
+                            "required": [
+                                "code",
+                                "name",
+                                "quantity",
+                                "unitPrice",
+                                "unitOfMeasurement"
+                            ]
+                        }
+                    }
+                },
+                "required": [
+                    "clinic",
+                    "orderCode",
+                    "orderDate",
+                    "products"
+                ]
+            },
+            "response": {
+                "type": "object",
+                "properties": {
+                    "success": {
+                        "type": "boolean"
+                    }
+                },
+                "required": []
+            }
+        }
+    }
+}
